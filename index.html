@@ -31,6 +31,7 @@ svg.g{width:24px;height:24px;fill:currentColor;flex:none}
 #card{background:#fff;border-radius:18px;padding:16px;display:grid;gap:10px;max-height:46vh;overflow:auto}
 #card .row{display:flex;gap:12px;align-items:center}
 .row2{display:flex;gap:8px;flex-wrap:wrap}.row2 button{flex:1}
+#gst{background:#fff;border-radius:14px;padding:10px 14px;text-align:left;font-size:15px;line-height:1.35}#gst.ok{color:#0b6b45}#gst.bad{background:#ffe3dc;color:#8f1d0c}
 #ctl{background:#fff;border-radius:18px;padding:8px;display:grid;gap:8px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:12px;padding:3px}
 .seg button{background:none;min-height:42px;border-radius:10px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -75,9 +76,9 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--red)}
  <canvas id="map" aria-label="Mapa de Pachuca cubierto de niebla"></canvas>
  <div id="top"><div id="where"><b id="zn">Pachuca</b><span class="small" id="zt"></span><div class="bar"><i id="zb"></i></div></div>
   <div id="side"><button id="bMe" aria-label="Centrar en mí"></button><button id="bNote" aria-label="Dejar un mensaje aquí"></button><button id="bSet" aria-label="Ajustes de prueba"></button></div></div>
- <div id="credit">Mapa: © OpenStreetMap, Overture Maps</div>
+ <div id="credit">Mapa: © OpenStreetMap, Overture Maps · v7</div>
  <div id="low"><div id="hint" hidden></div><div id="card" hidden aria-live="polite"></div>
-  <div id="ctl"><div class="seg" id="modes"></div>
+  <button id="gst" hidden aria-live="polite"></button><div id="ctl"><div class="seg" id="modes"></div>
    <div class="go"><button class="main" id="bGo">Explorar solo</button><button id="bSpd" aria-label="Velocidad de la simulación">×30</button><button id="bGps" hidden>GPS</button></div></div></div>
  <section class="view" id="v-colonias" hidden><h2>Colonias</h2><p class="small" style="margin-top:8px">Con el 90 % de sus calles públicas ya está completa. Las zonas privadas se abren solas al tocarlas. Los límites son aproximados. Toca una para ir.</p><input type="search" id="zq" placeholder="Buscar colonia" aria-label="Buscar colonia" style="margin-top:14px"><div id="zones"></div></section>
  <section class="view" id="v-insignias" hidden style="overflow-x:hidden"><h2>Insignias</h2><div id="secbox"><h3>Insignias secretas</h3><p id="sc"></p><div id="secs"></div></div><h3>Logros</h3><p class="small" id="mc"></p><div id="medals"></div><h3 class="lim">Ediciones limitadas</h3><p class="small" style="margin-bottom:14px">Se activarán cuando haya cuentas de usuario, para numerarlas de verdad.</p><div id="lims"></div></section>
@@ -267,14 +268,16 @@ function draw(){
   for(const k of M.k)if(S.peaks[k.n])pin(k.o,'#0f8f88','cerro',12);
   for(const l of M.l){const on=S.places[l.i],q=pin(l.o,on?'#2477b8':'#47707b',on?'reloj':null);if(q&&on&&s>.55)label(l.n,q[0],q[1]+15,'700 14px Rubik,sans-serif')}
   M.x.forEach((o,i)=>{if(S.secrets[i])pin(o.o,DARK,SG[o.n]||'gema',13)});for(const n of S.notes)pin(n.o,'#12303a','nota',12);
-  const [px,py]=scr(...pos),c=PCOL[S.prof.c];cx.beginPath();cx.arc(px,py,radius()*s,0,7);cx.fillStyle='rgba(255,255,255,.16)';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();
+  if(kind==='gps'&&!located)return;const [px,py]=scr(...pos),c=PCOL[S.prof.c];if(gerr){cx.beginPath();cx.arc(px,py,gerr*s,0,7);cx.fillStyle='rgba(63,159,224,.28)';cx.fill()}cx.beginPath();cx.arc(px,py,radius()*s,0,7);cx.fillStyle='rgba(255,255,255,.16)';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();
   cx.beginPath();cx.arc(px,py,19,0,7);cx.fillStyle='#fff';cx.fill();cx.beginPath();cx.arc(px,py,16,0,7);cx.fillStyle=c;cx.fill();cx.save();cx.translate(px-10,py-10);cx.scale(20/24,20/24);cx.fillStyle='#fff';cx.fill(new Path2D(G[S.prof.i]),'evenodd');cx.restore()}
-function hud(){const c=cell(...pos),z=c>=0?zoneOf[c]:-1;if(z>=0){$('zn').textContent=M.z[z].n;$('zt').textContent=zSeen[z]>=zTot[z]*DONE?'Colonia completa':`${Math.round(pct(z)*100)} % para completarla`;$('zb').style.width=pct(z)*100+'%'}
+function hud(){if(kind==='gps'&&!located){$('zn').textContent='Sin ubicación todavía';$('zt').textContent='El mapa se abrirá donde estés';$('zb').style.width=0;$('hint').hidden=true;dirty=true;return}
+  const c=cell(...pos);let z=c>=0?zoneOf[c]:-1;if(z<0){const n=near(...pos),k=n<0?-1:cell(...nodes[n]);z=k<0?-1:zoneOf[k]} // entre calles: usa la calle más cercana
+  if(z<0){$('zn').textContent='Pachuca';$('zt').textContent='';$('zb').style.width=0}else{$('zn').textContent=M.z[z].n;$('zt').textContent=zSeen[z]>=zTot[z]*DONE?'Colonia completa':`${Math.round(pct(z)*100)} % para completarla`;$('zb').style.width=pct(z)*100+'%'}
   let d=1/0;M.x.forEach((o,i)=>{if(!S.secrets[i])d=Math.min(d,Math.hypot(o.o[0]-pos[0],o.o[1]-pos[1]))});
   const h=$('hint');h.hidden=d>450||!$('card').hidden;h.textContent=d<150?'¡Muy caliente! Hay un secreto aquí junto':d<280?'Caliente: hay un secreto cerca':'Tibio: algo se esconde por aquí';dirty=true}
 
 // ---------- Movimiento simulado ----------
-let acc=0;const off=()=>Math.max(0,($('low').offsetHeight-90)/2); // centra en la parte visible
+let acc=0,located=false,gerr=0;const off=()=>Math.max(0,($('low').offsetHeight-90)/2); // centra en la parte visible
 
 function step(x,y){const d=Math.hypot(x-pos[0],y-pos[1]);pos=[x,y];S.pos=pos.map(Math.round);S.km[S.mode]+=d;const c=cell(x,y),z=c>=0?zoneOf[c]:-1;if(z>=0)S.zkm[z]=(S.zkm[z]||0)+d;acc+=d;if(acc>=25){acc=0;mark(x,y)}}
 function goTo(x,y){auto=false;const a=near(...pos),b=near(x,y);if(b<0)return;const t=nodes[b];path=route(a,n=>n===b,n=>Math.hypot(nodes[n][0]-t[0],nodes[n][1]-t[1]));follow=true;btn()}
@@ -319,22 +322,36 @@ $('bMe').onclick=()=>{cam.x=pos[0];cam.y=pos[1]+off()/cam.s;if(cam.s<.12)cam.s=.
 // ---------- GPS real (solo aparece donde la página puede usarlo) ----------
 const pol=document.permissionsPolicy||document.featurePolicy;
 if(navigator.geolocation&&isSecureContext&&window===top&&(!pol||pol.allowsFeature('geolocation')))$('bGps').hidden=false;
-let watch=null,lt=0,lock=null;
-$('bGps').onclick=async()=>{save();if(kind==='gps'){navigator.geolocation.clearWatch(watch);lock?.release?.();kind='sim';start();return}
-  kind='gps';lt=0;start();try{lock=await navigator.wakeLock.request('screen')}catch(e){}
-  watch=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(c.accuracy>50)return;const x=(c.longitude-M.g.lon0)*M.g.kx,y=(M.g.lat0-c.latitude)*M.g.ky;
-    if(cell(x,y)<0){$('zt').textContent='Estás fuera del mapa de Pachuca';return}
-    const d=Math.hypot(x-pos[0],y-pos[1]),dt=(p.timestamp-lt)/1000;
-    if(!lt||dt>120){pos=[x,y];lt=p.timestamp;mark(x,y);return} // primera señal o pausa larga: no une los puntos
-    if(d<Math.max(8,c.accuracy*.5))return;if(d/dt>42)return; // ruido o salto imposible (más de 150 km/h)
-    const [a,b]=pos,n=Math.ceil(d/25);for(let i=1;i<=n;i++)step(a+(x-a)*i/n,b+(y-b)*i/n);lt=p.timestamp},
-    e=>{$('zt').textContent=e.code===1?'Falta permitir la ubicación':'Buscando señal de GPS…'},{enableHighAccuracy:true,maximumAge:0,timeout:30000})};
+let watch=null,lt=0,lock=null,wt=0;
+const say=(t,c='')=>{$('gst').textContent=t;$('gst').className=c;$('gst').hidden=false};
+const stop=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;clearTimeout(wt)};
+const GOOD=50; // metros de error máximo para registrar avance
+function fix(p){
+  const c=p.coords,x=(c.longitude-M.g.lon0)*M.g.kx,y=(M.g.lat0-c.latitude)*M.g.ky,e=Math.round(c.accuracy);clearTimeout(wt);
+  if(cell(x,y)<0){located=false;say(`Te encontré, pero estás fuera del mapa de Pachuca, a unos ${Math.round(Math.hypot(x,y)/1000)} km del centro.`,'bad');dirty=true;return}
+  if(e>GOOD){ // señal débil: enseña dónde estás, pero no registra avance
+    if(!lt){pos=[x,y];if(!located)$('bMe').onclick();located=true;gerr=e;hud()}
+    say(e>=1000?`Tu ubicación es aproximada (error de ${km(e)}). Activa "Ubicación precisa" para Chrome en los permisos del teléfono.`:`Señal débil: error de ${e} m. Sal al aire libre; empiezo a registrar cuando baje de ${GOOD} m.`,'bad');return}
+  say(`GPS activo, con un error de ${e} m`,'ok');gerr=0;
+  const d=Math.hypot(x-pos[0],y-pos[1]),dt=(p.timestamp-lt)/1000;
+  if(!lt||dt>120){pos=[x,y];S.pos=pos.map(Math.round);const first=!located;located=true;lt=p.timestamp;mark(x,y);if(first)$('bMe').onclick();return} // primera señal o pausa larga: no une los puntos
+  if(d<Math.max(8,e*.5))return;if(d/dt>42)return; // ruido o salto imposible (más de 150 km/h)
+  const [a,b]=pos,n=Math.ceil(d/25);for(let i=1;i<=n;i++)step(a+(x-a)*i/n,b+(y-b)*i/n);lt=p.timestamp}
+function fail(e){if(e.code===1){stop();say('La ubicación está bloqueada. Toca el icono a la izquierda de la dirección web, entra a Permisos, permite Ubicación y toca aquí para reintentar.','bad')}
+  else if(!lt)say('Aún no hay señal. Revisa que la ubicación del teléfono esté encendida y sal al aire libre. Toca aquí para reintentar.','bad');else say('Se perdió la señal de GPS. Sigo buscando…','bad')}
+function listen(){stop();say('Buscando tu ubicación…');wt=setTimeout(()=>fail({code:3}),20000);const g=navigator.geolocation;
+  g.getCurrentPosition(p=>{if(!lt&&kind==='gps')fix(p)},()=>{},{enableHighAccuracy:false,maximumAge:30000,timeout:10000}); // rápida, por wifi o antenas
+  watch=g.watchPosition(fix,fail,{enableHighAccuracy:true,maximumAge:0,timeout:30000})}
+$('gst').onclick=()=>{if($('gst').className==='bad')listen()};
+$('bGps').onclick=async()=>{save();if(kind==='gps'){stop();lock?.release?.();kind='sim';$('gst').hidden=true;start();return}
+  kind='gps';lt=0;located=false;gerr=0;start();listen();try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',async()=>{if(kind==='gps'&&!document.hidden)try{lock=await navigator.wakeLock.request('screen')}catch(e){}});
 
 // ---------- Mensajes ----------
 const BAD=['puta','puto','pendej','ching','verga','culer','mierda','cabron','joto','maric','zorra','idiota','estupid','imbecil','pinche','mamad','fuck','shit'];
 function filter(t){const s=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[@4]/g,'a').replace(/3/g,'e').replace(/[1!]/g,'i').replace(/0/g,'o').replace(/\$/g,'s');
   if(!t.trim())return 'Escribe un mensaje.';if(BAD.some(b=>new RegExp('(^|[^a-z])'+b).test(s)))return 'Ese mensaje tiene palabras ofensivas. Cámbialo para publicarlo.';if(/https?:|www\.|(\d[\s.-]*){8,}/i.test(t))return 'No se permiten enlaces ni teléfonos.';return ''}
-$('bNote').onclick=()=>{$('ne').hidden=true;$('dNote').showModal()};
+$('bNote').onclick=()=>{if(kind==='gps'&&!located)return;$('ne').hidden=true;$('dNote').showModal()};
 $('fNote').onsubmit=e=>{e.preventDefault();const t=$('nt').value,m=filter(t);$('ne').textContent=m;$('ne').hidden=!m;if(m)return;S.notes.push({t:t.trim(),o:pos.map(Math.round),d:Date.now()});$('nt').value='';$('dNote').close();medals();showCard();save();dirty=true};
 $('bSet').onclick=()=>{$('rad').value=S.rad;$('city').value=S.city;$('rv').textContent=S.rad+' m';$('dSet').showModal()};
 $('city').innerHTML=Object.entries(STYLE).map(([k,e])=>`<option value="${k}">${e.n}</option>`).join('');$('city').onchange=e=>{S.city=e.target.value;dress(S.city);rebuild();save();dirty=true};
