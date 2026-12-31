@@ -13,4 +13,5 @@ await p.click('[data-v=insignias]');await p.evaluate(()=>document.getElementById
 const alpha=()=>p.evaluate(async()=>{const i=document.getElementById('si');await i.decode();const k=document.createElement('canvas');k.width=k.height=1080;const x=k.getContext('2d');x.drawImage(i,0,0);const a=(u,v)=>x.getImageData(u,v,1,1).data[3];return ['esquinas',a(2,2),a(1077,2),a(2,1077),a(1077,1077),'centro',a(540,540),'borde sup/der',a(540,0),a(1079,540)]});
 await p.click('#secs button');await p.waitForTimeout(200);await p.screenshot({path:out+'/s2.png'});await p.click('#hs');await p.waitForTimeout(300);console.log(await alpha());await p.screenshot({path:out+'/s3.png'});await p.click('#dShare [data-x]');
 await p.click('#medals button:not([disabled])');await p.click('#hs');await p.waitForTimeout(300);console.log(await alpha());await p.screenshot({path:out+'/s4.png'});
+const [d]=await Promise.all([p.waitForEvent('download',{timeout:5000}),p.click('#bSave')]);console.log('descarga',d.suggestedFilename(),fs.statSync(await d.path()).size,'bytes');
 await b.close();srv.close()})().catch(e=>{console.log('FALLO',e.message);process.exit(1)});

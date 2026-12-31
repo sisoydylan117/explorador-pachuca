@@ -239,8 +239,8 @@ async function share(c){const k=document.createElement('canvas');k.width=k.heigh
   x.save();x.clip(cut);const sh=x.createRadialGradient(34,24,0,34,24,38);sh.addColorStop(0,'rgba(255,255,255,.55)');sh.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sh;x.fillRect(0,0,100,100);x.restore();
   const h=c.h.replace(/^Insignia: |^Encontraste: /,'');fname='sticker-'+plain(h).replace(/[^a-z0-9]+/g,'-')+'.png';$('si').alt='Sticker de la insignia '+h;
   $('si').src=k.toDataURL('image/png');k.toBlob(b=>blob=b);$('dShare').showModal()}
-$('bSave').onclick=async()=>{try{await dl.save({filename:fname,data:blob})}catch(e){}};
-(async()=>{try{dl=await window.claude?.use?.('downloads');$('bSave').hidden=!dl}catch(e){}})();
+$('bSave').onclick=async()=>{if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return}try{await dl.save({filename:fname,data:blob})}catch(e){}};
+(async()=>{try{dl=await window.claude?.use?.('downloads');$('bSave').hidden=!dl&&window!==top}catch(e){}})();
 
 // ---------- Dibujo ----------
 const cv=$('map'),cx=cv.getContext('2d');let cam={x:0,y:0,s:.3},dpr=1,vw=1,vh=1,dirty=true,follow=true,pos=[0,0],path=null,auto=false,focus=-1,view='mapa';
