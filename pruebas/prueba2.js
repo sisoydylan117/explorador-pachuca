@@ -9,7 +9,7 @@ async function run(rad,tag){const c=await b.newContext({viewport:{width:384,heig
  for(let i=0;i<28;i++){await p.waitForTimeout(1000);await close()}
  const f=await fps;await p.click('#bGo');await p.click('[data-v=perfil]');console.log(tag,'fps/peor ms',f,(await p.innerText('#nums')).replace(/\n+/g,' '));await p.click('[data-v=mapa]');await p.mouse.move(192,300);await p.mouse.wheel(0,500);await p.waitForTimeout(300);await p.screenshot({path:`${out}/r${rad}.png`});return p}
 const [p]=await Promise.all([run(200,'200 m'),run(100,'100 m')]);
-await p.touchscreen.tap(100,330);await p.waitForTimeout(200);console.log(await p.innerText('#card'),await p.getAttribute('.maps','href'));await p.screenshot({path:out+'/m1.png'});
+for(const [x,y] of [[100,330],[60,420],[300,420],[60,250],[300,250]]){await p.touchscreen.tap(x,y);await p.waitForTimeout(250);if(await p.isVisible('#dMedal [data-x]')){await p.click('#dMedal [data-x]');continue}if(await p.isVisible('#ca'))break}console.log(await p.innerText('#card'),await p.getAttribute('.maps','href'));await p.screenshot({path:out+'/m1.png'});
 await p.click('#ca');await p.waitForTimeout(300);console.log('camina:',await p.innerText('#bGo'));await p.click('#bGo');
 await p.click('[data-v=insignias]');await p.screenshot({path:out+'/m2.png'});await p.click('#medals button:not([disabled])');await p.waitForTimeout(200);await p.screenshot({path:out+'/m3.png'});await p.click('#hs');await p.waitForTimeout(400);await p.screenshot({path:out+'/m4.png'});await p.click('#dShare [data-x]');await p.click('[data-v=mapa]');
 await p.click('#bSet');await p.selectOption('#city','puebla');await p.click('#dSet [data-x]');await p.waitForTimeout(200);await p.screenshot({path:out+'/m5.png'});

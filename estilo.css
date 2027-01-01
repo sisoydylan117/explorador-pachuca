@@ -84,3 +84,9 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--coral)}.err{colo
 #carga{background:var(--tinta);color:#fff;border-radius:22px;padding:16px 20px;font-weight:600;display:grid;gap:10px}#carga .bar{background:#ffffff2b}#carga .bar i{background:var(--sol)}
 @media(min-width:760px){#nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}#mural .casita{width:22px;height:25px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.gira{animation:gira 5s linear infinite}.vuela{animation:vuela 5s ease-in-out infinite alternate;transform-origin:330px 90px}.aire path{stroke-dasharray:130;animation:aire 5s ease-in-out infinite}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes vuela{from{transform:rotate(-5deg)}to{transform:translate(-8px,7px) rotate(6deg)}}@keyframes aire{0%,100%{stroke-dashoffset:130;opacity:0}35%,75%{stroke-dashoffset:0;opacity:1}}
+@media (prefers-reduced-motion:reduce){.gira,.vuela,.aire path{animation:none}}
+#holo.velada svg:first-child{opacity:.9}#holo.velada .foil,#holo.velada .shine{opacity:.18}#holo.velada svg svg{filter:brightness(0) invert(.32)}
+#holo.sec .shine{opacity:.42}#holo.velada.sec .shine{opacity:.18}

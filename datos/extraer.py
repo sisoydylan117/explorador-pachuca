@@ -11,7 +11,7 @@ if p:
     fs_kw['proxy_options']=o
 s=fs.S3FileSystem(**fs_kw)
 R="overturemaps-us-west-2/release/2026-12-16.0/"
-X0,X1,Y0,Y1=-98.80,-98.68,20.03,20.16
+X0,X1,Y0,Y1=-98.88,-98.64,19.99,20.17
 b=lambda k:pc.field('bbox',k)
 F=(b('xmin')<X1)&(b('xmax')>X0)&(b('ymin')<Y1)&(b('ymax')>Y0)
 T={'division_area':('theme=divisions/type=division_area',['id','names','subtype','class','division_id']),
