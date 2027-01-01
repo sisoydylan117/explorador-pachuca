@@ -50,7 +50,7 @@ function portada(o){let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;let g
   const minero=`<g transform="translate(206 230) scale(.95)">${L('M33 8L24 34','#a87424',2.6)+L('M24 7q10-5 18 6','#b9c7cf',3.2)+R(8,32,6,14,D)+R(16,32,6,14,D)+R(6,16,18,18,AZ)+R(17,16,7,18,'#1f6fc4')+R(6,24,18,3,K)+L('M8 19L2 28M22 19l6 4','#e0a070',4)+C(15,10,6.5,'#e0a070')+P('M6 9a9 9 0 0118 0z',CO)+R(4,8,22,2.6,'#c93c22')+C(15,4.5,2.8,K)}</g>`;
   const futbol=`<g transform="translate(188 300)">${L('M13 30L8 44M17 30l11 7','#8a5a3a',4.5)+L('M8 44l-4 1M28 37l4-3',D,4)+R(8,14,14,13,'#fff')+R(11,14,3.4,13,AZ)+R(17,14,3.4,13,AZ)+R(8,26,14,6,AZ)+L('M9 17L2 24M21 17l8-4','#8a5a3a',3.6)+C(15,8,6,'#8a5a3a')+P('M9 7a6 6 0 0112 0q-6-3-12 0z',D)}<g class="bota">${C(42,26,6.5,'#fff')+P('M42 22.500l3.300 2.400-1.300 3.900h-4l-1.300-3.900z',D)+L('M42 19.500v3M36 24l3 1M48 24l-3 1M38.500 31.500l1.500-2.700M45.500 31.500L44 28.800',D,1.100)}</g></g>`;
   // o.ok(clave): si esa pieza ya se descubrió. Sin opciones (portada) todo sale pintado
-  const pz=(k,h)=>!o||o.ok(k)?h:`<g class="falta">${h}</g>`;
+  const pz=(k,h)=>!o?h:!o.ok(k)?`<g class="falta${k in OB?' secreta':''}">${h}</g>`:o.nueva?.(k)?`<g class="nueva${k in OB?' secreta':''}">${h}</g>`:h;
   const DET=[pz('convento',en('convento',26,196,.72))+pz('rehilete',rehi(356,222,1)),pz('estadio',en('estadio',46,226,.86))+pz('casco',minero),pz('tuza',en('tuza',148,262,.5,OB)),pz('paste',puesto)+pz('balon',futbol)];
   const aire=`<g class="aire" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M176 62h58q12 0 12-10t-10-10-8 8"/><path d="M196 74h74q11 0 11 10t-9 9-7-7"/><path d="M150 86h30"/></g>`;
   const casas=[],filas=[];

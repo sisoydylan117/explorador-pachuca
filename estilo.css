@@ -97,3 +97,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--coral)}.err{colo
 #holo.velada svg:first-child{opacity:.9}#holo.velada .foil,#holo.velada .shine{opacity:.18}#holo.velada svg svg{filter:brightness(0) invert(.32)}
 #holo.sec .shine{opacity:.42}#holo.velada.sec .shine{opacity:.18}
 #bGo{font-size:clamp(14px,4.3vw,18px);padding-inline:8px;white-space:nowrap}
+/* sorpresas: silueta negra hasta encontrar su insignia; al encontrarla, el color entra solo */
+.falta.secreta{filter:brightness(0)}
+.nueva{animation:revela 1.5s .7s var(--sale) both;--de:grayscale(1) brightness(.62) contrast(.6)}.nueva.secreta{--de:brightness(0)}@keyframes revela{from{filter:var(--de)}45%{filter:brightness(1.9) saturate(1.3)}to{filter:none}}
+@media (prefers-reduced-motion:reduce){.nueva{animation:none}}

@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/192.png"><link rel="apple-touch-icon" href="iconos/192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..130,700..900&family=Figtree:wght@400..800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=10"></head><body>
+<link rel="stylesheet" href="estilo.css?v=11"></head><body>
 <main>
  <canvas id="map" aria-label="Mapa de Pachuca cubierto de niebla"></canvas>
- <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v10</div></div>
+ <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v11</div></div>
   <div id="side"><button id="bMe" aria-label="Centrar en mí"></button><button id="bNote" aria-label="Dejar un mensaje aquí"></button><button id="bSet" aria-label="Ajustes"></button></div></div>
  <div id="low"><div id="hint" hidden></div><div id="card" hidden aria-live="polite"></div><button id="gst" hidden aria-live="polite"></button>
   <div id="ctl"><div id="live" hidden></div><div class="seg" id="modes"></div>
@@ -39,7 +39,7 @@
 <dialog id="dMedal"><div><div class="holo" id="holo"></div><h3 id="hn"></h3><p id="hd"></p><p class="small" id="hw"></p><p class="small" id="ht">Desliza el dedo sobre ella.</p><div class="row2"><button data-x>Cerrar</button><button class="main" id="hs">Compartir</button></div></div></dialog>
 <dialog id="dShare"><div><img id="si" alt="Sticker de la insignia"><p class="small">Sticker con fondo transparente. Los cuadritos grises no salen en la imagen.</p><div class="row2"><button data-x>Cerrar</button><button class="main" id="bSave" hidden>Guardar sticker</button></div></div></dialog>
 <dialog id="dSum"><div><div class="cab" data-o><h3>Recorrido terminado</h3><b id="sk" class="num"></b></div><div id="sn"></div><p id="sp"></p><button class="main" data-x>Listo</button></div></dialog>
-<script src="arte.js?v=10"></script>
+<script src="arte.js?v=11"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -354,7 +354,7 @@ $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b&&M)go(b.dataset.v
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const casita=(i,z)=>`<span class="casita" style="--c:${PAINT[z.c]};--p:${Math.round(pct(i)*100)}%"></span>`;
 function zlist(){const q=plain($('zq').value);let a=0,b=0;M.z.forEach((z,i)=>{a+=Math.min(zSeen[i],zTot[i]*DONE);b+=zTot[i]*DONE});const t=a/b*100,n=doneZ();$('tot').textContent=(t<10?t.toFixed(1):Math.floor(t))+'%';$('tt').textContent=`de Pachuca pintado. ${n===1?'1 colonia completa':n+' colonias completas'} de ${M.z.length}.`;
-  const ya=k=>k in ARTE.OB?!!S.secrets[M.x.findIndex(o=>o.a===k)]:!!S.places[k],pz=ARTE.PIEZAS.filter(ya).length;if(!q){$('escenaMia').innerHTML=ARTE.portada({p:t/100,ok:ya});$('tp').textContent=`Las casas se pintan con tu porcentaje. Los edificios y personajes recuperan su color cuando los descubres: llevas ${pz} de ${ARTE.PIEZAS.length}.`;$('tc').textContent=`Ver las ${M.z.length} colonias en casitas`}
+  const ya=k=>k in ARTE.OB?!!S.secrets[M.x.findIndex(o=>o.a===k)]:!!S.places[k],pz=ARTE.PIEZAS.filter(ya).length;if(!q){const vio=S.mural||[],nueva=k=>!vio.includes(k);$('escenaMia').innerHTML=ARTE.portada({p:t/100,ok:ya,nueva});S.mural=ARTE.PIEZAS.filter(ya);save();$('tp').textContent=`Las casas se pintan con tu porcentaje. Los edificios recuperan su color al visitarlos. Las siluetas negras son sorpresas: se revelan cuando encuentras su insignia secreta. Llevas ${pz} de ${ARTE.PIEZAS.length}.`;$('tc').textContent=`Ver las ${M.z.length} colonias en casitas`}
   $('mural').innerHTML=M.z.map((z,i)=>[z,i]).sort((a,b)=>pct(b[1])-pct(a[1])).map(([z,i])=>casita(i,z)).join('');
   $('zones').innerHTML=M.z.map((z,i)=>[z,i,pct(i),Math.hypot(z.o[0]-pos[0],z.o[1]-pos[1])]).filter(a=>plain(a[0].n).includes(q)).sort((a,b)=>b[2]-a[2]||a[3]-b[3]).map(([z,i,p,d])=>`<button data-z="${i}">${casita(i,z)}<span><b>${esc(z.n)}</b>${p?`<span class="bar"><i style="width:${p*100}%;background:${PAINT[z.c]}"></i></span>`:`<br><span class="small">a ${km(d)}</span>`}</span><em>${Math.floor(p*100)}%</em></button>`).join('')||'<p style="padding:20px 0">No hay una colonia con ese nombre en el mapa.</p>'}
 $('zq').oninput=zlist;$('zones').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=M.z[b.dataset.z];go('mapa');follow=false;spot(...z.o);cam.x=z.o[0];cam.y=z.o[1]+off()/cam.s};
@@ -413,7 +413,7 @@ function start(keep){if(!keep)S=read();path=null;auto=false;focus=-1;cards.lengt
   located=false;  dress(S.city);rebuild();const home=nodes[near(...M.l[0].o)];pos=S.pos||[...home];if(kind==='sim'&&!S.trail.length)mark(...pos);else{hud();showCard()}cam.x=pos[0];cam.y=pos[1]+off()/cam.s;follow=true;btn();go('mapa')}
 go('mapa');
 (async()=>{try{
-  const r=await fetch('mapa.json?v=10');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
+  const r=await fetch('mapa.json?v=11');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
   build(JSON.parse(await new Blob(parts).text()));let m=null,hola=null;try{m=localStorage.getItem('explorador-modo');hola=localStorage.getItem('explorador-hola')}catch(e){}
   kind=canGps&&m!=='sim'?'gps':'sim';start();document.fonts.ready.then(()=>dirty=true);requestAnimationFrame(t=>{last=t;tick(t)});
   const enter=()=>{$('load').classList.add('sale');setTimeout(()=>$('load').hidden=true,360);try{localStorage.setItem('explorador-hola','1')}catch(e){}};
