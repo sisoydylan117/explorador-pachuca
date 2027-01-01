@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/192.png"><link rel="apple-touch-icon" href="iconos/192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..130,700..900&family=Figtree:wght@400..800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=13"></head><body>
+<link rel="stylesheet" href="estilo.css?v=14"></head><body>
 <main>
  <canvas id="map" aria-label="Mapa de Pachuca cubierto de niebla"></canvas>
- <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v13</div></div>
+ <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v14</div></div>
   <div id="side"><button id="bMe" aria-label="Centrar en mí"></button><button id="bNote" aria-label="Dejar un mensaje aquí"></button><button id="bSet" aria-label="Ajustes"></button></div></div>
  <div id="low"><div id="hint" hidden></div><div id="card" hidden aria-live="polite"></div><button id="gst" hidden aria-live="polite"></button>
   <div id="ctl"><div id="live" hidden></div><div class="seg" id="modes"></div>
@@ -39,7 +39,7 @@
 <dialog id="dMedal"><div><div class="holo" id="holo"></div><h3 id="hn"></h3><p id="hd"></p><p class="small" id="hw"></p><p class="small" id="ht">Desliza el dedo sobre ella.</p><div class="row2"><button data-x>Cerrar</button><button class="main" id="hs">Compartir</button></div></div></dialog>
 <dialog id="dShare"><div><img id="si" alt="Sticker de la insignia"><p class="small">Sticker con fondo transparente. Los cuadritos grises no salen en la imagen.</p><div class="row2"><button data-x>Cerrar</button><button class="main" id="bSave" hidden>Guardar sticker</button></div></div></dialog>
 <dialog id="dSum"><div><div class="cab" data-o><h3>Recorrido terminado</h3><b id="sk" class="num"></b></div><div id="sn"></div><p id="sp"></p><button class="main" data-x>Listo</button></div></dialog>
-<script src="arte.js?v=13"></script>
+<script src="arte.js?v=14"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -166,7 +166,7 @@ function mark(x,y){
   medals();showCard();hud()}
 const km=m=>(m/1000).toLocaleString('es-MX',{maximumFractionDigits:1})+' km',total=()=>S.km.pie+S.km.bici+S.km.coche,cnt=o=>Object.keys(o).length;
 const MED=[['p1','Primer kilómetro','Recorre 1 km','p1',0,()=>total()/1e3],['p10','Diez kilómetros','Recorre 10 km','p10',0,()=>total()/1e4],['p42','Maratón','Recorre 42 km a pie','p42',0,()=>S.km.pie/42195],['p100','Cien kilómetros','Recorre 100 km','p100',0,()=>total()/1e5],
-['z1','Vecino','Completa una colonia','z1',1,()=>doneZ()],['z5','Barrio a barrio','Completa 5 colonias','z5',1,()=>doneZ()/5],['z20','Bella Airosa','Completa 20 colonias','z20',1,()=>doneZ()/20],['zm','Media ciudad','Completa 113 colonias','zm',1,()=>doneZ()/113],['zt','Pachuca completa','Completa las 226 colonias','zt',1,()=>doneZ()/M.z.length],
+['z1','Vecino','Completa una colonia','z1',1,()=>doneZ()],['z5','Barrio a barrio','Completa 5 colonias','z5',1,()=>doneZ()/5],['z20','Bella Airosa','Completa 20 colonias','z20',1,()=>doneZ()/20],['z50','Pata de perro','Completa 50 colonias','z50',1,()=>doneZ()/50],['zm','Media ciudad','Completa 113 colonias','zm',1,()=>doneZ()/113],['zt','Pachuca completa','Completa las 226 colonias','zt',1,()=>doneZ()/M.z.length],
 ['r','Puntual','Visita el Reloj Monumental','r',3,()=>+!!S.places.reloj],['f','Corazón tuzo','Visita el Estadio Hidalgo','f',3,()=>+!!S.places.estadio],['l5','Turista en casa','Visita 5 lugares','l5',3,()=>cnt(S.places)/5],['lt','Guía local','Visita los 24 lugares','lt',3,()=>cnt(S.places)/24],
 ['k1','Primera cima','Sube un cerro','k1',1,()=>cnt(S.peaks)],['k3','Montañista','Sube 3 cerros','k3',1,()=>cnt(S.peaks)/3],
 ['s1','Buen ojo','Encuentra un secreto','s1',2,()=>cnt(S.secrets)],['st','Nada se me escapa','Encuentra los 12 secretos','st',2,()=>cnt(S.secrets)/12],['m','Todo terreno','Recorre 1 km en cada modo','m',5,()=>['pie','bici','coche'].reduce((n,k)=>n+Math.min(1,S.km[k]/1e3),0)/3],['n','Dejé huella','Deja un mensaje','n',5,()=>S.notes.length]];
@@ -415,7 +415,7 @@ function start(keep){if(!keep)S=read();path=null;auto=false;focus=-1;cards.lengt
   located=false;  dress(S.city);rebuild();const home=nodes[near(...M.l[0].o)];pos=S.pos||[...home];if(kind==='sim'&&!S.trail.length)mark(...pos);else{hud();showCard()}cam.x=pos[0];cam.y=pos[1]+off()/cam.s;follow=true;btn();go('mapa')}
 go('mapa');
 (async()=>{try{
-  const r=await fetch('mapa.json?v=13');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
+  const r=await fetch('mapa.json?v=14');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
   build(JSON.parse(await new Blob(parts).text()));let m=null,hola=null;try{m=localStorage.getItem('explorador-modo');hola=localStorage.getItem('explorador-hola')}catch(e){}
   kind=canGps&&m!=='sim'?'gps':'sim';start();document.fonts.ready.then(()=>dirty=true);requestAnimationFrame(t=>{last=t;tick(t)});
   const enter=()=>{$('load').classList.add('sale');setTimeout(()=>$('load').hidden=true,360);try{localStorage.setItem('explorador-hola','1')}catch(e){}};
