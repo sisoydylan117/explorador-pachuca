@@ -1,9 +1,9 @@
 // Segunda versión: migración, relleno, privadas, Maps, insignia holográfica, estilos y ritmo por radio
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const out=process.argv[2];
-(async()=>{const app=__dirname+'/../';const srv=http.createServer((q,r)=>{const f=q.url==='/'?'index.html':q.url.slice(1);if(!fs.existsSync(app+f)){r.writeHead(404);return r.end()}fs.createReadStream(app+f).pipe(r.setHeader('content-type',f.endsWith('html')?'text/html':'application/json'))}).listen(8124);
+(async()=>{const app=__dirname+'/../';const srv=require('./servidor')(8124);
 const b=await chromium.launch();
 async function run(rad,tag){const c=await b.newContext({viewport:{width:384,height:780},hasTouch:true});await c.route(/googleapis/,r=>r.abort());const p=await c.newPage();p.on('pageerror',e=>console.log('ERROR',e.message));
- await p.goto('http://localhost:8124/');await p.waitForSelector('#load',{state:'hidden'});
+ await p.goto('http://localhost:8124/');await p.click('#hSim');await p.waitForSelector('#load',{state:'hidden'});
  const close=async()=>{while(await p.isVisible('#cc'))await p.click('#cc')};await close();
  await p.click('#bSet');await p.fill('#rad',String(rad));await p.click('#dSet [data-x]');await p.click('#bSpd');await p.click('#bGo');const fps=p.evaluate(()=>new Promise(r=>{let n=0,t=performance.now(),mx=0,l=t;const f=q=>{n++;mx=Math.max(mx,q-l);l=q;q-t<20000?requestAnimationFrame(f):r([Math.round(n/20),Math.round(mx)])};requestAnimationFrame(f)}));
  for(let i=0;i<28;i++){await p.waitForTimeout(1000);await close()}

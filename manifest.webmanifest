@@ -1,0 +1,2 @@
+{"name":"Explorador Pachuca","short_name":"Explorador","description":"Camina y pinta la ciudad con tu GPS.","lang":"es-MX","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#ffc52e","theme_color":"#0c2a33",
+"icons":[{"src":"iconos/192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"iconos/512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"iconos/512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

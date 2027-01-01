@@ -1,10 +1,10 @@
 // Insignias secretas, stickers transparentes y zoom bloqueado en menús
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs');const out=process.argv[2];
-(async()=>{const app=__dirname+'/../';const srv=http.createServer((q,r)=>{const f=q.url==='/'?'index.html':q.url.slice(1);if(!fs.existsSync(app+f)){r.writeHead(404);return r.end()}r.setHeader('content-type',f.endsWith('html')?'text/html':'application/json');fs.createReadStream(app+f).pipe(r)}).listen(8126);
+(async()=>{const app=__dirname+'/../';const srv=require('./servidor')(8126);
 const b=await chromium.launch(),c=await b.newContext({viewport:{width:384,height:780},hasTouch:true,isMobile:true});await c.route(/googleapis/,r=>r.abort());
 const X=JSON.parse(fs.readFileSync(app+'mapa.json')).filter(o=>o.t==='x');
 await c.addInitScript(n=>{if(!localStorage.getItem('explorador-sim')){const s={};for(let i=0;i<n;i++)s[i]=1.79e12;localStorage.setItem('explorador-sim',JSON.stringify({v:2,secrets:s,medals:{p1:1.79e12},trail:[-0,0,200],pos:[0,0]}))}},X.length-2);
-const p=await c.newPage();p.on('pageerror',e=>console.log('ERROR',e.message));await p.goto('http://localhost:8126/');await p.waitForSelector('#load',{state:'hidden'});
+const p=await c.newPage();p.on('pageerror',e=>console.log('ERROR',e.message));await p.goto('http://localhost:8126/');await p.click('#hSim');await p.waitForSelector('#load',{state:'hidden'});
 const cdp=await c.newCDPSession(p),scale=()=>p.evaluate(()=>visualViewport.scale);
 const pinch=()=>cdp.send('Input.synthesizePinchGesture',{x:190,y:380,scaleFactor:2.5,relativeSpeed:900});
 const shot=()=>p.screenshot();const m0=await shot();await pinch();await p.waitForTimeout(200);console.log('mapa: página',await scale(),'mapa cambió',!m0.equals(await shot()));

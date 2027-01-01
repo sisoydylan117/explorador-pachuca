@@ -1,0 +1,3 @@
+// Servidor local para las pruebas. cambia: función opcional que modifica index.html
+const http=require('http'),fs=require('fs'),app=__dirname+'/../',T={html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',png:'image/png',webmanifest:'application/manifest+json'};
+module.exports=(puerto,cambia=x=>x)=>http.createServer((q,r)=>{const f=q.url.split('?')[0].slice(1)||'index.html';if(!fs.existsSync(app+f)){r.writeHead(404);return r.end()}r.setHeader('content-type',T[f.split('.').pop()]||'text/plain');if(f==='index.html')return r.end(cambia(fs.readFileSync(app+f,'utf8')));fs.createReadStream(app+f).pipe(r)}).listen(puerto);
