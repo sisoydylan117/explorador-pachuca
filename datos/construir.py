@@ -124,7 +124,19 @@ F=[('reloj','Reloj Monumental',-98.73189,20.12728,'Se inauguró el 15 de septiem
 ('juarez','Plaza Juárez',-98.73612,20.12291,'A un lado de la plaza está el Teatro Hidalgo Bartolomé de Medina. Lleva el nombre de quien desarrolló en Pachuca el beneficio de patio, un método para separar la plata con mercurio.'),
 ('rehilete','Museo El Rehilete',-98.77703,20.07665,'Es un museo interactivo pensado para niñas y niños. Junto a él hay un parque de dinosaurios.'),
 ('cubitos','Parque Ecológico Cubitos',-98.73957,20.0965,'Un cerro protegido en medio de la ciudad, con vegetación propia de zonas secas.'),
-('parque','Parque Hidalgo',-98.73266,20.11929,'Uno de los parques más conocidos de la ciudad, a unos pasos del ex convento de San Francisco.')]
+('parque','Parque Hidalgo',-98.73266,20.11929,'Uno de los parques más conocidos de la ciudad, a unos pasos del ex convento de San Francisco.'),
+('gota','Auditorio Gota de Plata',-98.77448,20.09215,'Es obra de Migdal Arquitectos, de 2005. Su fachada plateada y negra recuerda la plata de Pachuca, y mira hacia el mosaico de Byron Gálvez.'),
+('fama','Salón de la Fama del Futbol',-98.77361,20.09518,'Abrió en julio de 2011 dentro de un balón gigante de tres pisos. Junto a él está Mundo Futbol, un centro interactivo.'),
+('biblioteca','Biblioteca Ricardo Garibay',-98.7746,20.09437,'Estrenó este edificio en mayo de 2007 y encabeza la red de bibliotecas públicas del estado. Lleva el nombre del escritor Ricardo Garibay, nacido en Tulancingo.'),
+('metodista','Templo Metodista',-98.73134,20.12947,'Se inauguró en 1901, sobre todo para los mineros de Cornualles y sus familias. Francis Rule, el de la Casa Rule, ayudó a pagarlo.'),
+('asuncion','Parroquia de la Asunción',-98.73016,20.12927,'Es el templo más antiguo de la ciudad. El primero, de 1553, era de adobe; el que ves hoy abrió en 1719.'),
+('loreto','Hacienda de Loreto',-98.72837,20.13538,'Aquí se separaba la plata del mineral que salía de las minas. Mírala desde la calle y no entres sin permiso.'),
+('ferrocarril','Centro Cultural del Ferrocarril',-98.74207,20.12182,'Fue la estación de tren de Pachuca, de gruesos muros de cantera. En 1999 renació como centro cultural.'),
+('garza','Centro Cultural La Garza',-98.73382,20.12832,'Nació en 1725 como hospital de San Juan de Dios. Hoy es de la UAEH, y el reloj de su fachada se estrenó en 1897.'),
+('rectoria','Torres de Rectoría',-98.79748,20.12455,'Son las oficinas centrales de la Universidad Autónoma del Estado de Hidalgo. Se construyeron en el año 2000, sobre la carretera a Actopan.'),
+('victoria','La Victoria del Viento',-98.77129,20.08698,'Conmemora los 200 años de la Independencia, en 2010. Es obra de Bernardo Luis López Artasánchez y reúne 14 esculturas.'),
+('sanfrancisco','Teatro San Francisco',-98.73029,20.1197,'Tiene fachada de cantera y se inauguró en 1993 con un concierto de la Orquesta Filarmónica del Bajío.'),
+('polideportivo','Polideportivo Carlos Martínez Balmori',-98.70833,20.09266,'Es la arena techada de la UAEH, construida en 2001. Recibe basquetbol, voleibol y torneos nacionales.')]
 for i,n,lo,la,f in F: out.append({'t':'l','i':i,'n':n,'f':f,'o':P(lo,la)})
 parks={u['name']:tr(shapely.from_wkt(u['wkt'])).centroid for u in L('land_use') if u['name']}
 # Secretos: el orden no debe cambiar (el avance guardado usa ese número). a: dibujo en arte.js

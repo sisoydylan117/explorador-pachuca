@@ -101,3 +101,4 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--coral)}.err{colo
 .falta.secreta{filter:brightness(0)}
 .nueva{animation:revela 1.5s .7s var(--sale) both;--de:grayscale(1) brightness(.62) contrast(.6)}.nueva.secreta{--de:brightness(0)}@keyframes revela{from{filter:var(--de)}45%{filter:brightness(1.9) saturate(1.3)}to{filter:none}}
 @media (prefers-reduced-motion:reduce){.nueva{animation:none}}
+.velo{filter:grayscale(1) brightness(0) invert(.5)}
