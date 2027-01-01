@@ -5,7 +5,7 @@ const ok=(n,v)=>{console.log(v?'bien':'FALLA',n);if(!v)process.exitCode=1},W=t=>
 // avance guardado con la versión anterior
 await p.goto('http://localhost:8133/arte.js');await p.evaluate(()=>localStorage.setItem('explorador-sim',JSON.stringify({v:2,rad:200,mode:'pie',spd:1,km:{pie:5000,bici:0,coche:0},trail:[850,-3573,200,-9000,8000,200,0,8600,200],places:{reloj:1},secrets:{},peaks:{},medals:{zt:1,z1:1},zkm:{5:1234},notes:[],prof:{n:'',c:0,i:'casco'},pos:[850,-3573]})));await p.goto('http://localhost:8133/');await p.waitForSelector('#hSim');await W(2500);await foto(0);await p.click('#hSim');await p.waitForSelector('#load',{state:'hidden'});await W(500);
 const m=await p.evaluate(()=>{const s=T.S(),M=T.M();return{v:s.v,km:s.km.pie,z:Object.entries(s.zkm).map(([k,v])=>[M.z[k].n,v]),viejo:M.g.v2.length}});console.log(JSON.stringify(m));
-const viejo=require('../datos/orden.json')[5];ok('avance migrado a '+viejo,m.v===4&&m.km===5000&&m.z[0][0]===viejo&&m.z[0][1]===1234);
+const viejo=require('../datos/orden.json')[5];ok('avance migrado a '+viejo,m.v===5&&m.km===5000&&m.z[0][0]===viejo&&m.z[0][1]===1234);
 ok('logro de 80 colonias retirado',await p.evaluate(()=>!T.S().medals.zt&&!!T.S().medals.z1));
 const d=await p.evaluate(()=>T.datos());console.log(JSON.stringify(d));ok('todas las calles tienen colonia',!d.sinColonia&&!d.fuera&&!d.coloniasVacias.length&&!d.vistasFuera);
 ok('lugares, secretos y cerros dentro',await p.evaluate(()=>[...T.M().l,...T.M().x,...T.M().k].every(o=>T.enZona(...o.o))));

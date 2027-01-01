@@ -11,7 +11,7 @@ for(let i=0;i<25;i++){await p.waitForTimeout(700);if(await p.isVisible('#cc'))aw
 await p.screenshot({path:out+'/2.png'});await p.waitForTimeout(3200);let s=await st('sim');console.log('sim',s.km,Object.keys(s.medals),Object.keys(s.places),Object.keys(s.secrets),s.trail.length/3);
 await p.click('[data-v=colonias]');await p.waitForTimeout(100);await p.screenshot({path:out+'/3.png'});
 await p.click('[data-v=insignias]');await p.waitForTimeout(100);await p.screenshot({path:out+'/4.png'});await p.click('#medals button:not([disabled])');await p.click('#hs');await p.waitForTimeout(400);await p.screenshot({path:out+'/5.png'});await p.click('#dShare [data-x]');
-await p.click('[data-v=perfil]');await p.fill('#name','Prueba');await p.screenshot({path:out+'/6.png'});
+await p.click('[data-v=perfil]');await p.click('#av');await p.fill('#name','Prueba');await p.click('#dAv [data-x]');await p.screenshot({path:out+'/6.png'});
 await p.click('[data-v=mapa]');if(await p.textContent('#bGo')==='Detener')await p.click('#bGo');
 await p.click('#bNote');for(const m of ['eres un p3ndejo','llama 771 123 4567','¡Qué bonita vista!']){await p.fill('#nt',m);await p.click('#fNote .main');console.log(m,'->',await p.isVisible('#dNote')?await p.textContent('#ne'):'publicado')}
 while(await p.isVisible('#cc'))await p.click('#cc');
