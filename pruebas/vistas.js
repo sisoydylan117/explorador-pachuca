@@ -9,8 +9,8 @@ await p.click('#hSim');await p.waitForTimeout(700);await p.evaluate(()=>document
 while(await p.isVisible('#cc'))await p.click('#cc');
 await p.evaluate(()=>T(40));await p.click('#bGo');await shot(1500);await p.mouse.move(190,300);await p.mouse.wheel(0,620);await shot(400);
 const ov=async v=>{const w=await p.evaluate(()=>[...document.querySelectorAll('.view:not([hidden])')].map(e=>e.scrollWidth-e.clientWidth));if(w.some(x=>x>0))console.log(v,'desborde',w)};
-for(const v of ['colonias','insignias','perfil']){await p.click(`[data-v=${v}]`);await shot();await ov(v);await p.evaluate(v=>document.getElementById('v-'+v).scrollTop=640,v);await shot(300)}
-await p.click('#bFaq');await p.click('summary');await shot();await ov('ayuda');
+for(const v of ['colonias','lugares','insignias','perfil']){await p.click(`[data-v=${v}]`);await shot();await ov(v);await p.evaluate(v=>document.getElementById('v-'+v).scrollTop=640,v);await shot(300)}
+await p.click('#bFaq');await p.click('#faq summary');await shot();await ov('ayuda');
 await p.click('[data-v=insignias]');await p.click('#secs button:not([disabled])');await shot();await p.click('#dMedal [data-x]');
 await p.click('[data-v=mapa]');await p.click('#bSet');await shot(400);await p.click('#dSet [data-x]');
 await p.click('#bGps');await p.waitForTimeout(1500);await shot(900);while(await p.isVisible('#cc'))await p.click('#cc');

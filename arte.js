@@ -38,20 +38,33 @@ const svg=(k,c='')=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true">
 // Ondas del mural: capas que aclaran y oscurecen cualquier color de fondo
 const ondas=(c='ondas')=>`<svg class="${c}" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q70 10 150 50T320 40T400 20V0H0z" fill="#fff" opacity=".2"/><path d="M0 130Q90 70 190 120T400 90V200H0z" fill="#000" opacity=".1"/><path d="M0 175Q110 120 220 165T400 140V200H0z" fill="#000" opacity=".13"/></svg>`;
 // Portada: cerro de casas; el color avanza en ondas desde abajo
-function portada(){let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;let g='';
+const PIEZAS=['reloj','cristo','estadio','convento','mineria','rehilete','casco','plata','balon','paste','tuza','papalote','pulque'];
+function portada(o){let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;let g='';
   // Detalles de la ciudad, metidos entre las filas de casas para que sus bases queden escondidas
   const en=(k,x,y,e,q=A)=>`<g transform="translate(${x} ${y}) scale(${e})">${q[k]}</g>`;
   const maguey=(x,y,e)=>`<g transform="translate(${x} ${y}) scale(${e})">`+[-64,-40,-18,18,40,64].map((a,i)=>`<path d="M-4 0Q-6-18 0-34 6-18 4 0z" transform="rotate(${a})" fill="${i%2?V:V2}"/>`).join('')+P('M-4 0Q-6-20 0-38 6-20 4 0z','#3cc98a')+'</g>';
   const puesto=`<g transform="translate(262 302)">${R(0,0,66,60,'#fff4e0')+R(48,0,18,60,H)+R(5,24,40,20,D)+R(8,35,34,3,K)+P('M9 35q4-7 9 0zM20 35q4-7 9 0zM31 35q4-7 9 0z','#e59a1c')}${[0,1,2,3,4,5].map(i=>P(`M${i*11} 12h11v8q-5.500 6-11 0z`,i%2?'#fff':CO)).join('')}${R(4,-9,58,19,D)}<text x="33" y="4.500" text-anchor="middle" font-family="Anybody,sans-serif" font-weight="800" font-size="12.500" fill="${K}">PASTES</text></g>`;
   const rehi=(x,y,e)=>`<g transform="translate(${x} ${y}) scale(${e})">${R(-1.500,0,3,46,D)}<g class="gira">${[CO,'#fff',T,PI].map((c,i)=>P('M0 0V-18q15 1 15 9z',c).replace('<path','<path transform="rotate('+i*90+')"')).join('')}</g>${C(0,0,2.500,D)}</g>`;
-  const DET=[en('convento',26,196,.72)+rehi(356,222,1),'',en('tuza',148,262,.5,OB),puesto];
+  // Minería y futbol
+  const bocamina=`<g transform="translate(96 150)">${P('M0 46Q4 6 30 4t32 42z','#8c6a4f')+P('M30 4q28 2 32 42H46Q46 14 30 4z','#6f503a')+P('M12 46V24q0-10 16-10t16 10v22z',D)+L('M12 46V25M44 46V25M9 22h38','#c98a4b',4.5)}<g class="carrito">${P('M14 28h24l-4 13H18z','#8b9ca6')+P('M30 28h8l-4 13h-6z','#6d7d86')+P('M16 28l4-6 5 3 4-5 7 8z','#eef4f6')+C(20,43,3.2,'#0b2a33')+C(32,43,3.2,'#0b2a33')}</g></g>`;
+  const minero=`<g transform="translate(206 230) scale(.95)">${L('M33 8L24 34','#a87424',2.6)+L('M24 7q10-5 18 6','#b9c7cf',3.2)+R(8,32,6,14,D)+R(16,32,6,14,D)+R(6,16,18,18,AZ)+R(17,16,7,18,'#1f6fc4')+R(6,24,18,3,K)+L('M8 19L2 28M22 19l6 4','#e0a070',4)+C(15,10,6.5,'#e0a070')+P('M6 9a9 9 0 0118 0z',CO)+R(4,8,22,2.6,'#c93c22')+C(15,4.5,2.8,K)}</g>`;
+  const futbol=`<g transform="translate(188 300)">${L('M13 30L8 44M17 30l11 7','#8a5a3a',4.5)+L('M8 44l-4 1M28 37l4-3',D,4)+R(8,14,14,13,'#fff')+R(11,14,3.4,13,AZ)+R(17,14,3.4,13,AZ)+R(8,26,14,6,AZ)+L('M9 17L2 24M21 17l8-4','#8a5a3a',3.6)+C(15,8,6,'#8a5a3a')+P('M9 7a6 6 0 0112 0q-6-3-12 0z',D)}<g class="bota">${C(42,26,6.5,'#fff')+P('M42 22.500l3.300 2.400-1.300 3.900h-4l-1.300-3.900z',D)+L('M42 19.500v3M36 24l3 1M48 24l-3 1M38.500 31.500l1.500-2.700M45.500 31.500L44 28.800',D,1.100)}</g></g>`;
+  // o.ok(clave): si esa pieza ya se descubrió. Sin opciones (portada) todo sale pintado
+  const pz=(k,h)=>!o||o.ok(k)?h:`<g class="falta">${h}</g>`;
+  const DET=[pz('convento',en('convento',26,196,.72))+pz('rehilete',rehi(356,222,1)),pz('estadio',en('estadio',46,226,.86))+pz('casco',minero),pz('tuza',en('tuza',148,262,.5,OB)),pz('paste',puesto)+pz('balon',futbol)];
   const aire=`<g class="aire" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M176 62h58q12 0 12-10t-10-10-8 8"/><path d="M196 74h74q11 0 11 10t-9 9-7-7"/><path d="M150 86h30"/></g>`;
-  for(let f=0;f<9;f++){const y0=196+f*36;for(let x=-24-r()*16;x<410;){const w=30+r()*18,lift=Math.pow((x+w/2-205)/205,2)*64*(1-f/11),h=34+r()*16,y=y0+lift+r()*6,d=Math.hypot(x-200,(y-520)*.9);
-    const c=MUR[((Math.floor((y+34*Math.sin(x/46)+600)/40))%6+6)%6],b='M'+[x,y].map(v=>v.toFixed(1)).join(' ')+`h${w.toFixed(1)}v${(h+12).toFixed(1)}h-${w.toFixed(1)}z`,v=[x+w*.16,x+w*.56],wy=y+10;
-    g+=`<path d="${b}" fill="#1b4f5c"/><path d="M${(x+w*.72).toFixed(1)} ${y.toFixed(1)}h${(w*.28).toFixed(1)}v${h+12}h-${(w*.28).toFixed(1)}z" fill="#0008" opacity=".5"/>`;
-    if(d<330+r()*50)g+=`<g class="pinta" style="animation-delay:${(d/260).toFixed(2)}s"><path d="${b}" fill="${c}"/><path d="M${(x+w*.72).toFixed(1)} ${y.toFixed(1)}h${(w*.28).toFixed(1)}v${h+12}h-${(w*.28).toFixed(1)}z" fill="#000" opacity=".15"/><path d="M${x.toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}v3.500h-${w.toFixed(1)}z" fill="#fff" opacity=".55"/></g>`;
-    g+=`<path d="M${v[0].toFixed(1)} ${wy.toFixed(1)}h7v9h-7zM${v[1].toFixed(1)} ${wy.toFixed(1)}h7v9h-7z" fill="${r()<.35?'#fff3c4':'#0d3540'}"/>`;x+=w+.5}
-    if(DET[f])g+=DET[f]}
-  return `<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="92" cy="92" r="44" fill="#fff" opacity=".55"/><g transform="translate(36 90) scale(1)">${A.cristo}</g><path d="M-10 250Q60 120 150 168T300 130T420 220V520H-10z" fill="#f79a1f"/><path d="M-10 280Q90 170 200 200T420 250V520H-10z" fill="#ef7f12"/>${maguey(30,206,.6)+maguey(226,196,.5)+maguey(376,196,.7)}${en('mineria',166,118,.78)}${en('reloj',238,112,1.25)}<g class="vuela">${en('papalote',318,26,.62,OB)}</g>${aire}${g}</svg>`}
-return {A,OB,FONDO,MUR,svg,ondas,portada,
+  const casas=[],filas=[];
+  for(let f=0;f<9;f++){const y0=196+f*36,fila=[];for(let x=-24-r()*16;x<410;){const w=30+r()*18,lift=Math.pow((x+w/2-205)/205,2)*64*(1-f/11),h=34+r()*16,y=y0+lift+r()*6,d=Math.hypot(x-200,(y-520)*.9),cerca=d<330+r()*50;
+    const q={x,y,w,h,d,cerca,luz:r()<.35,c:MUR[((Math.floor((y+34*Math.sin(x/46)+600)/40))%6+6)%6]};fila.push(q);if(y<396)casas.push(q);x+=w+.5}filas.push(fila)}
+  // con avance: se pintan tantas casas como el porcentaje, de abajo hacia arriba
+  if(o){casas.sort((a,b)=>b.y-a.y||a.x-b.x);const n=o.p>0?Math.max(1,Math.floor(o.p*casas.length)):0;filas.flat().forEach(q=>q.si=o.p>.05);casas.forEach((q,i)=>q.si=i<n)}
+  filas.forEach((fila,f)=>{for(const {x,y,w,h,d,cerca,luz,c,si} of fila){const b='M'+[x,y].map(v=>v.toFixed(1)).join(' ')+`h${w.toFixed(1)}v${(h+12).toFixed(1)}h-${w.toFixed(1)}z`,v=[x+w*.16,x+w*.56],wy=y+10,on=o?si:cerca;
+    const lado=`<path d="M${(x+w*.72).toFixed(1)} ${y.toFixed(1)}h${(w*.28).toFixed(1)}v${h+12}h-${(w*.28).toFixed(1)}z" fill="#000" opacity=`;
+    g+=`<path d="${b}" fill="${o?'#2c5f6b':'#1b4f5c'}"/>${lado}".25"/>`+(o&&!on?`<path d="M${x.toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}v2.500h-${w.toFixed(1)}z" fill="#fff" opacity=".22"/>`:'');
+    if(on)g+=`<g class="pinta" style="animation-delay:${(d/260).toFixed(2)}s"><path d="${b}" fill="${c}"/>${lado}".15"/><path d="M${x.toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}v3.500h-${w.toFixed(1)}z" fill="#fff" opacity=".55"/></g>`;
+    g+=`<path d="M${v[0].toFixed(1)} ${wy.toFixed(1)}h7v9h-7zM${v[1].toFixed(1)} ${wy.toFixed(1)}h7v9h-7z" fill="${luz&&(!o||on)?'#fff3c4':'#0d3540'}"/>`}
+    if(DET[f])g+=DET[f]});
+  const caja=o?'0 34 400 380':'0 0 400 520';
+  return `<svg viewBox="${caja}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="92" cy="92" r="44" fill="#fff" opacity=".55"/>${pz('cristo',en('cristo',36,90,1))}<path d="M-10 250Q60 120 150 168T300 130T420 220V520H-10z" fill="#f79a1f"/><path d="M-10 280Q90 170 200 200T420 250V520H-10z" fill="#ef7f12"/>${pz('pulque',maguey(30,206,.6)+maguey(226,196,.5)+maguey(376,196,.7))}${pz('plata',bocamina)}${pz('mineria',en('mineria',166,118,.78))}${pz('reloj',en('reloj',238,112,1.25))}<g class="vuela">${pz('papalote',en('papalote',318,o?40:26,.62,OB))}</g>${aire}${g}</svg>`}
+return {A,OB,PIEZAS,FONDO,MUR,svg,ondas,portada,
   url:(k,t=256)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${t}" height="${t}" viewBox="0 0 100 100">${A[k]||OB[k]}</svg>`)}})();
