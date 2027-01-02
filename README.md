@@ -11,7 +11,7 @@ El avance se guarda solo en el navegador de cada teléfono.
 
 ## Archivos
 
-- `index.html`: la aplicación. Las reglas (radio, porcentaje para completar, distancias) y el correo de contacto (`CORREO`) están al inicio del script; la experiencia y los niveles, en `XP` y `PASO`; los títulos y premios, en `TIT`, `LV` y `PREM`.
+- `index.html`: la aplicación. Las reglas (radio, porcentaje para completar, distancias) y el correo de contacto (`CORREO`) están al inicio del script; la experiencia y los niveles, en `XP` y `PASO`; los títulos y premios, en `TIT` y `NIV`.
 - `estilo.css`: diseño visual. `arte.js`: ilustraciones propias en SVG.
 - `iconos/` y `manifest.webmanifest`: icono y datos para instalarla en el teléfono. Se regeneran con `node datos/iconos.js`.
 - `mapa.json`: calles, colonias, lugares, secretos y límite explorable. Lo genera `datos/construir.py`; `datos/orden.json` conserva la numeración anterior de las colonias para no perder avances.

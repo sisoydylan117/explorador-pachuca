@@ -10,6 +10,7 @@ ok('logro de 80 colonias retirado',await p.evaluate(()=>!T.S().medals.zt&&!!T.S(
 const d=await p.evaluate(()=>T.datos());console.log(JSON.stringify(d));ok('todas las calles tienen colonia',!d.sinColonia&&!d.fuera&&!d.coloniasVacias.length&&!d.vistasFuera);
 ok('lugares, secretos y cerros dentro',await p.evaluate(()=>[...T.M().l,...T.M().x,...T.M().k].every(o=>T.enZona(...o.o))));
 await p.evaluate(()=>T.ver(-2000,1500,.016));await W(300);await foto(1);
+ok('avisa de los premios ya ganados',(await p.innerText('#card')).includes('Ya tienes premios'));while(await p.isVisible('#cc'))await p.click('#cc');
 // tocar afuera
 const a=await p.evaluate(()=>{T.ver(-12300,-6000,.1);const c=document.getElementById('map').getBoundingClientRect(),q=T.scr(-12300,-6000);return[q[0]+c.x,q[1]+c.y]});await W(200);await p.touchscreen.tap(...a);await W(400);ok('aviso al tocar afuera',(await p.innerText('#card')).includes('Fuera de la zona'));await foto(2);await p.click('#cc');
 // secreto sin encontrar: pista

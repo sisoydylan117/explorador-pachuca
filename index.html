@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/192.png"><link rel="apple-touch-icon" href="iconos/192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..130,700..900&family=Figtree:wght@400..800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=16"></head><body>
+<link rel="stylesheet" href="estilo.css?v=17"></head><body>
 <main>
  <canvas id="map" aria-label="Mapa de Pachuca cubierto de niebla"></canvas>
- <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v16</div></div>
+ <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v17</div></div>
   <div id="side"><button id="bMe" aria-label="Centrar en mí"></button><button id="bNote" aria-label="Dejar un mensaje aquí"></button><button id="bSet" aria-label="Ajustes"></button></div></div>
  <div id="low"><div id="hint" hidden></div><div id="card" hidden aria-live="polite"></div><button id="gst" hidden aria-live="polite"></button>
   <div id="ctl"><div id="live" hidden></div><div class="seg" id="modes"></div>
@@ -41,7 +41,7 @@
 <dialog id="dMedal"><div><div class="holo" id="holo"></div><h3 id="hn"></h3><p id="hd"></p><p class="small" id="hw"></p><p class="small" id="ht">Desliza el dedo sobre ella.</p><div class="row2"><button data-x>Cerrar</button><button class="main" id="hs">Compartir</button></div></div></dialog>
 <dialog id="dShare"><div><img id="si" alt="Sticker de la insignia"><p class="small" id="st">Sticker con fondo transparente. Los cuadritos grises no salen en la imagen.</p><div class="row2"><button data-x>Cerrar</button><button id="bSave" hidden>Guardar</button><button class="main" id="bEnv" hidden>Compartir</button></div></div></dialog>
 <dialog id="dSum"><div><div class="cab" data-o><h3>Recorrido terminado</h3><b id="sk" class="num"></b><b id="sx"></b></div><div id="sn"></div><p id="sp"></p><button class="main" data-x>Listo</button></div></dialog>
-<script src="arte.js?v=16"></script>
+<script src="arte.js?v=17"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -68,7 +68,15 @@ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="p
 // Los secretos usan un sello de 12 puntas, oscuro y con el dibujo holográfico
 const ring=(n,a,b)=>Array.from({length:n},(_,i)=>{const q=i*2*Math.PI/n,t=i%2?b:a;return [50+t*Math.sin(q),50-t*Math.cos(q)]}),dee=p=>'M'+p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')+'z';
 const SEAL=ring(24,47,39.5),SEALP=new Path2D(dee(SEAL)),HEX=ring(6,47,47),DARK='#17131f',SPARK='M50 11l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500zM25 71l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1zM76 70l1.200 3 3 1.200-3 1.200-1.200 3-1.200-3-3-1.200 3-1.200z';
-const seal=(k,on,sm)=>`<svg class="badge${sm?' sm':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="${dee(SEAL)}" fill="${on?'url(#rain)':'#3a3546'}"/><circle cx="50" cy="50" r="36" fill="${on?DARK:'#2a2634'}"/>${on?`<svg x="22" y="22" width="56" height="56" viewBox="0 0 100 100">${ARTE.OB[k]}</svg>`:'<text x="50" y="64" text-anchor="middle" font-size="40" font-weight="800" fill="#8d86a0">?</text>'}</svg>`;
+const TORNA=['#ff5fbf','#ffe96b','#45f7b4','#d8fbff','#3fb0ff','#a866ff','#ffc2ee','#ff5fbf'],FACETA=SEAL.map((q,i)=>{const n=SEAL[(i+1)%24];return `<path d="M50 50L${q.map(v=>v.toFixed(1)).join(' ')}L${n.map(v=>v.toFixed(1)).join(' ')}z" fill="${i%2?'#1b1060':'#fff'}" opacity="${i%2?.13:.32}"/>`}).join('');
+const CHISPAS='<svg class="chis" viewBox="0 0 100 100" aria-hidden="true">'+[[24,27,5],[78,31,4],[71,76,5],[29,73,3.500],[50,17,3]].map(([x,y,a],i)=>`<path style="animation-delay:${-i*.7}s" d="M${x} ${y-a}l${a*.28} ${a*.72} ${a*.72} ${a*.28}-${a*.72} ${a*.28}-${a*.28} ${a*.72}-${a*.28}-${a*.72}-${a*.72}-${a*.28} ${a*.72}-${a*.28}z" fill="#fff"/>`).join('')+'</svg>';
+// capas del sello: aro que gira, facetas, centro irisado, dibujo y destellos
+const capas=k=>`<span class="capa"><i></i></span><svg class="fac" viewBox="0 0 100 100" aria-hidden="true">${FACETA}</svg><span class="centro"><i></i></span><svg class="obj" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="1.300" opacity=".85"/><svg x="21" y="21" width="58" height="58" viewBox="0 0 100 100">${ARTE.OB[k]}</svg></svg><span class="capa"><b></b></span>${CHISPAS}`;
+document.documentElement.style.setProperty('--sello','polygon('+SEAL.map(q=>q.map(v=>v.toFixed(2)+'%').join(' ')).join(',')+')');document.documentElement.style.setProperty('--torna',TORNA.join(','));
+const seal=(k,on,sm)=>on?`<span class="badge sello${sm?' sm':''}">${capas(k)}</span>`:`<svg class="badge${sm?' sm':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="${dee(SEAL)}" fill="#3a3546"/><circle cx="50" cy="50" r="36" fill="#2a2634"/><text x="50" y="64" text-anchor="middle" font-size="40" font-weight="800" fill="#8d86a0">?</text></svg>`;
+// el mismo acabado en lienzo, para el mapa y los stickers
+function selloLienzo(x,fino){const g=x.createConicGradient(-.6,50,50);TORNA.forEach((q,i)=>g.addColorStop(i/(TORNA.length-1),q));x.fillStyle=g;x.fill(SEALP);if(fino)SEAL.forEach((q,i)=>{const n=SEAL[(i+1)%24];x.fillStyle=i%2?'rgba(27,16,96,.13)':'rgba(255,255,255,.32)';x.beginPath();x.moveTo(50,50);x.lineTo(...q);x.lineTo(...n);x.fill()});
+  const d=()=>{x.beginPath();x.arc(50,50,36,0,7);x.fill()};x.fillStyle='#1d1450';d();x.globalAlpha=.42;x.fillStyle=g;d();x.globalAlpha=1;const c=x.createRadialGradient(50,50,4,50,50,36);c.addColorStop(0,'rgba(20,12,60,.85)');c.addColorStop(1,'rgba(20,12,60,0)');x.fillStyle=c;d();x.strokeStyle='#fff';x.lineWidth=1.300;x.stroke()}
 const hexa=(k,on)=>`<path d="M50 11l34 19.500v39L50 89 16 69.500v-39z" fill="${on?ARTE.LC[k]:'#f1eff7'}"/><path d="M50 11l34 19.500v39L50 89z" fill="#000" opacity=".07"/><svg x="22.5" y="22.5" width="55" height="55" viewBox="0 0 100 100"${on?'':' class="velo"'}>${ARTE.LG[k]}</svg>`;
 const badge=(k,col,on,sm)=>ARTE.LG[k]?`<svg class="badge${sm?' sm':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3l40.700 23.500v47L50 97 9.300 73.500v-47z" fill="${on?'url(#rain)':'#d9d6e6'}"/>${hexa(k,on)}</svg>`:`<svg class="badge${sm?' sm':''}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3l40.700 23.500v47L50 97 9.300 73.500v-47z" fill="${on?col:'#3a3546'}"/><path d="M50 3v94L9.300 73.500v-47z" fill="#fff" opacity=".17"/>${on&&!sm?'<path d="M50 3l40.700 23.500v47L50 97 9.300 73.500v-47z" fill="url(#rain)" opacity=".85"/>':''}<path d="M50 13l32 18.500v37L50 87 18 68.500v-37z" fill="none" stroke="${on?'#fff':'#5d566f'}" stroke-width="2.500"/><g transform="translate(26 26) scale(2)" fill="${on?'#fff':'#8d86a0'}" fill-rule="evenodd"><path d="${G[k]}"/></g></svg>`;
 $('bMe').innerHTML=ic('mira');$('bNote').innerHTML=ic('nota');$('bSet').innerHTML=ic('ajuste');
@@ -137,22 +145,25 @@ const XP={km:{pie:100,bici:40,coche:10},colonia:250,lugar:150,secreto:300,cima:3
 const xp=()=>Math.floor(Object.keys(XP.km).reduce((a,k)=>a+S.km[k]/1e3*XP.km[k],0)+doneZ()*XP.colonia+cnt(S.places)*XP.lugar+cnt(S.secrets)*XP.secreto+cnt(S.peaks)*XP.cima+cnt(S.medals)*XP.logro);
 const nivel=x=>{const n=Math.floor((1+Math.sqrt(1+8*x/PASO))/2),de=PASO*n*(n-1)/2;return {n,falta:de+n*PASO-x,p:(x-de)/(n*PASO)}},mil=n=>n.toLocaleString('es-MX');
 // Premios: solo cambian cómo se ve, nunca dan ventaja. El título depende del nivel.
-const TIT=[[1,'Curioso'],[4,'Caminante'],[8,'Pata de perro'],[12,'Guía'],[20,'Leyenda índigo']],titulo=n=>TIT.filter(t=>t[0]<=n).pop()[1];
-const LV={marco:3,acc:5,rastro:8,esp:10,niebla:15,holo:20},PREM=[[LV.marco,'Marcos para tu foto','r'],[LV.acc,'Gorros, lentes y mochilas','g'],[LV.rastro,'Un rastro de color en el mapa','s'],[LV.esp,'Personajes especiales: Minero dorado, Alebrije y Luna','i'],[LV.niebla,'Nuevos colores para la niebla','b'],[LV.holo,'Marco holográfico animado','r']];
+const TIT=[[1,'Curioso'],[5,'Caminante'],[10,'Pata de perro'],[15,'Guía'],[20,'Leyenda índigo']],titulo=n=>TIT.filter(t=>t[0]<=n).pop()[1];
+// Nivel en que se abre cada cosa (pestaña.opción); lo que no está aquí es libre
+const NIV={'m.roja':2,'m.amarilla':3,'r.plata':4,'l.redondos':5,'g.gorra':6,'m.teal':7,'m.rosa':7,'r.talavera':8,'g.boina':9,'l.sol':10,'s.agua':11,'r.mural':12,'g.charro':13,'b.bosque':14,'s.fuego':15,'m.indigo':15,'i.luna':16,'l.estrellas':17,'r.oro':18,'b.noche':19,'i.torna':20,'r.holo':20,'s.iris':20,'g.corona':20,'i.alebrije':22,'b.amanecer':24,'i.oro':25};
 const IRIS=['#ff4682','#ffd746','#50f0aa','#46b4ff','#be6eff','#ff4682'],cortes=(q,n)=>Array.from({length:n},(_,i)=>{const c=q[i%q.length];return [[c,i/n],[c,(i+1)/n]]}).flat(),suave=q=>q.map((c,i)=>[c,i/(q.length-1||1)]);
-const MARCO={blanco:['Blanco',[['#fff',0],['#fff',1]]],oro:['Dorado',suave(['#ffe28a','#c98410','#fff3c0','#b87410','#ffd75e','#c98410','#ffe28a']),LV.marco],plata:['Plata',suave(['#f4f8ff','#8493ad','#fff','#76859f','#dfe7f3','#8493ad','#f4f8ff']),LV.marco],mural:['Mural',cortes(['#ff5a3c','#ffc52e','#22b3a6','#ff4f95','#3a9bff','#8fd03f'],12),LV.marco],talavera:['Talavera',cortes(['#1f5fbf','#fff','#f2b632','#fff'],24),LV.marco],holo:['Holograma',suave(IRIS),LV.holo]};
+const MARCO={blanco:['Blanco',[['#fff',0],['#fff',1]]],oro:['Dorado',suave(['#ffe28a','#c98410','#fff3c0','#b87410','#ffd75e','#c98410','#ffe28a'])],plata:['Plata',suave(['#f4f8ff','#8493ad','#fff','#76859f','#dfe7f3','#8493ad','#f4f8ff'])],mural:['Mural',cortes(['#ff5a3c','#ffc52e','#22b3a6','#ff4f95','#3a9bff','#8fd03f'],12)],talavera:['Talavera',cortes(['#1f5fbf','#fff','#f2b632','#fff'],24)],holo:['Holograma',suave(TORNA)]};
 const RASTRO={fuego:['Fuego',['#ffc52e','#ff5a24']],agua:['Agua',['#7be3ff','#3a7bff']],iris:['Arcoíris',IRIS]};
 const NIEBLA={amanecer:['Amanecer','#a8477c','255,190,120'],noche:['Noche','#0e1230','90,120,220'],bosque:['Bosque','#12503f','120,220,170']};
 const aro2=k=>`conic-gradient(${(MARCO[k]||MARCO.blanco)[1].map(([c,q])=>c+' '+(q*100).toFixed(1)+'%').join(',')})`;
 // Todo lo que se puede elegir: clave del perfil, nombre, opciones [valor, nombre, nivel]
-const par=(o,lv)=>Object.entries(o).map(([k,v])=>[k,v[0],lv]),OPS={i:['Personaje',()=>Object.entries(ARTE.PJ).map(([k,v])=>[k,v[0],ARTE.ESP.includes(k)?LV.esp:1])],c:['Fondo',()=>ARTE.FA.map((f,i)=>[i,f[0],1])],r:['Marco',()=>Object.entries(MARCO).map(([k,v])=>[k,v[0],v[2]||1])],g:['Gorro',()=>[['','El suyo',1],...par(ARTE.GORRO,LV.acc)]],l:['Lentes',()=>[['','Ninguno',1],...par(ARTE.LENTE,LV.acc)]],m:['Mochila',()=>[['','La suya',1],...par(ARTE.MOCHILA,LV.acc)]],s:['Rastro',()=>[['','Ninguno',1],...par(RASTRO,LV.rastro)]],b:['Niebla',()=>[['','Del mapa',1],...par(NIEBLA,LV.niebla)]]};
+const par=(t,o)=>Object.entries(o).map(([k,v])=>[k,v[0],NIV[t+'.'+k]||1]).sort((a,b)=>a[2]-b[2]),OPS={i:['Personaje',()=>par('i',ARTE.PJ)],c:['Fondo',()=>ARTE.FA.map((f,i)=>[i,f[0],1])],r:['Marco',()=>par('r',MARCO)],g:['Gorro',()=>[['','El suyo',1],...par('g',ARTE.GORRO)]],l:['Lentes',()=>[['','Ninguno',1],...par('l',ARTE.LENTE)]],m:['Mochila',()=>[['','La suya',1],...par('m',ARTE.MOCHILA)]],s:['Rastro',()=>[['','Ninguno',1],...par('s',RASTRO)]],b:['Niebla',()=>[['','Del mapa',1],...par('b',NIEBLA)]]};
+// premios en orden: [nivel, texto, pestaña, opción]
+const PREM=Object.entries(OPS).flatMap(([t,o])=>o[1]().filter(q=>q[2]>1).map(q=>[q[2],`${o[0]}: ${q[1]}`,t,q[0]])).sort((a,b)=>a[0]-b[0]),lista=q=>q.slice(-4).map(t=>t[1]).join(' · ')+(q.length>4?` y ${q.length-4} más`:'');
 const BASE={i:'chispa',c:0,r:'blanco',g:'',l:'',m:'',s:'',b:''},tiene=lv=>S.lvl>=lv;
 // quita lo que no corresponda al nivel (por ejemplo, al empezar de nuevo)
 const limpia=()=>{for(const k in OPS){const o=OPS[k][1]().find(o=>o[0]===(S.prof[k]??BASE[k]));if(!o||!tiene(o[2]))S.prof[k]=BASE[k]}};
 const cara=(t,P=S.prof)=>ARTE.foto(P.i,P.c,t,{g:P.g,l:P.l,m:P.m});
 const gana=(a,b)=>PREM.filter(q=>q[0]>a&&q[0]<=b);
 function sube(){const n=nivel(xp()).n;if(n>S.lvl){const g=gana(S.lvl,n),t=titulo(n),nt=t!==titulo(S.lvl),vieja=cards.findIndex(c=>c.lv);let pr=g;if(vieja>=0)pr=[...cards.splice(vieja,1)[0].pr,...g];S.lvl=S.pre=n;
-  cards.push({f:1,lv:n,pr,c:'#ee4a1c',h:'¡Subiste al nivel '+n+'!',t:(nt?`Ahora eres ${t}. `:'')+(pr.length?`Desbloqueaste: ${pr.map(q=>q[1].toLowerCase()).join('; ')}.`:`Te faltan ${mil(nivel(xp()).falta)} XP para el nivel ${n+1}.`)})}}
+  cards.push({f:1,lv:n,pr,c:'#ee4a1c',h:'¡Subiste al nivel '+n+'!',t:(nt?`Ahora eres ${t}. `:'')+(pr.length?`Desbloqueaste: ${lista(pr)}.`:`Te faltan ${mil(nivel(xp()).falta)} XP para el nivel ${n+1}.`)})}}
 
 // ---------- Descubrir ----------
 const doneZ=()=>M.z.reduce((n,z,i)=>n+(zSeen[i]>=zTot[i]*DONE),0);
@@ -220,10 +231,11 @@ let blob=null,dl=null;
 let fname='';
 async function share(c){const clave=c.a1||(c.x||ARTE.LG[c.g]?c.g:''),foto=clave&&await new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=ARTE.url(clave,800)});const k=document.createElement('canvas');k.width=k.height=1080;const x=k.getContext('2d');x.translate(540,540);x.scale(10.4,10.4);x.translate(-50,-50);x.lineJoin='round';
   const foil=(a,n=2)=>{const g=x.createLinearGradient(8,2,92,98),q=['255,70,130','255,215,70','80,240,170','70,180,255','190,110,255'];for(let i=0;i<=5*n;i++)g.addColorStop(i/(5*n),`rgba(${q[i%5]},${a})`);return g};
-  const cut=new Path2D(dee(c.x?SEAL:HEX));x.strokeStyle='#fff';x.lineWidth=4;x.stroke(cut);x.fillStyle=c.c;x.fill(cut);x.fillStyle=foil(1);x.fill(cut);
+  const cut=new Path2D(dee(c.x?SEAL:HEX));x.strokeStyle='#fff';x.lineWidth=4;x.stroke(cut);x.fillStyle=c.c;x.fill(cut);x.fillStyle=foil(1);x.fill(cut);if(c.x)selloLienzo(x,1);
   const inn=new Path2D;if(c.x)inn.arc(50,50,36,0,7);else inn.addPath(new Path2D('M50 11l34 19.500v39L50 89 16 69.500v-39z'));
-  x.fillStyle=c.a1?ARTE.FONDO[c.a1]:ARTE.LG[c.g]?ARTE.LC[c.g]:c.c;x.fill(inn);x.fillStyle=foil(c.x?.16:foto?.12:.42);x.fill(inn);if(!c.x){x.lineWidth=2;x.stroke(inn)}
+  if(!c.x){x.fillStyle=c.a1?ARTE.FONDO[c.a1]:ARTE.LG[c.g]?ARTE.LC[c.g]:c.c;x.fill(inn);x.fillStyle=foil(foto?.12:.42);x.fill(inn);x.lineWidth=2;x.stroke(inn)}
   if(foto)c.x?x.drawImage(foto,22,22,56,56):x.drawImage(foto,22.5,22.5,55,55);else if(!c.x){x.save();x.translate(26,26);x.scale(2,2);x.fillStyle='#fff';x.fill(new Path2D(G[c.g]),'evenodd');x.restore()}
+  if(c.x){x.fillStyle='#fff';for(const [u,v,a] of [[24,27,5],[78,31,4],[71,76,5],[29,73,3.5],[50,17,3]]){x.beginPath();for(let i=0;i<8;i++){const t=i*Math.PI/4,z=i%2?a*.28*1.1:a;x.lineTo(u+z*Math.sin(t),v-z*Math.cos(t))}x.fill()}}
   x.save();x.clip(cut);const sh=x.createRadialGradient(34,24,0,34,24,38);sh.addColorStop(0,'rgba(255,255,255,.55)');sh.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sh;x.fillRect(0,0,100,100);x.restore();
   const h=c.h.replace(/^Insignia: |^Encontraste: /,'');$('st').textContent='Sticker con fondo transparente. Los cuadritos grises no salen en la imagen.';fname='sticker-'+plain(h).replace(/[^a-z0-9]+/g,'-')+'.png';$('si').alt='Sticker de la insignia '+h;
   $('si').src=k.toDataURL('image/png');k.toBlob(listo);$('dShare').showModal()}
@@ -277,7 +289,7 @@ function draw(){
   for(const l of M.l){const [x,y]=scr(...l.o);if(out(x,y))continue;
     if(S.places[l.i]){if(!SP[l.i])continue;sh(x,y,big*.36);cx.drawImage(SP[l.i],x-big/2,y-big*.93,big,big);if(s>.55)label(l.n,x,y+19,'700 14px Figtree,sans-serif')}
     else{const r=s<.12?11:15;cx.fillStyle='#17153f';cx.beginPath();cx.arc(x,y-20,r,0,7);cx.fill();cx.strokeStyle='#ffc52e';cx.lineWidth=2;cx.setLineDash([5,4]);cx.stroke();cx.setLineDash([]);cx.fillStyle='#ffc52e';cx.font=`800 ${r+3}px Figtree,sans-serif`;cx.fillText('?',x,y-20+r*.42)}}
-  M.x.forEach((o,i)=>{if(!S.secrets[i])return;const [x,y]=scr(...o.o);if(out(x,y))return;sh(x,y,10);cx.save();cx.translate(x-23,y-48);cx.scale(.46,.46);const g=cx.createLinearGradient(10,0,90,100);['#ff4682','#ffd746','#50f0aa','#46b4ff','#be6eff'].forEach((q,i)=>g.addColorStop(i/4,q));cx.fillStyle=g;cx.fill(SEALP);cx.fillStyle=DARK;cx.beginPath();cx.arc(50,50,36,0,7);cx.fill();if(SP[o.a])cx.drawImage(SP[o.a],20,20,60,60);cx.restore()});for(const n of S.notes)pin(n.o,'#17153f','nota',13);
+  M.x.forEach((o,i)=>{if(!S.secrets[i])return;const [x,y]=scr(...o.o);if(out(x,y))return;sh(x,y,10);cx.save();cx.translate(x-23,y-48);cx.scale(.46,.46);selloLienzo(cx);if(SP[o.a])cx.drawImage(SP[o.a],20,20,60,60);cx.restore()});for(const n of S.notes)pin(n.o,'#17153f','nota',13);
   if(kind==='gps'&&!located&&(ses||!S.pos))return;const [px,py]=scr(...pos);if(gerr){cx.beginPath();cx.arc(px,py,gerr*s,0,7);cx.fillStyle='rgba(63,159,224,.28)';cx.fill()}cx.beginPath();cx.arc(px,py,radius()*s,0,7);cx.fillStyle='rgba(255,255,255,.14)';cx.fill();cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=2;cx.setLineDash([2,7]);cx.stroke();cx.setLineDash([]);sh(px,py+19,19);
   anillo(cx,px,py,24);if(yo.complete&&yo.naturalWidth){cx.save();cx.beginPath();cx.arc(px,py,21,0,7);cx.clip();cx.drawImage(yo,px-21,py-21,42,42);cx.restore()}}
 const yo=new Image;yo.onload=()=>dirty=true;const ponYo=()=>yo.src=ARTE.datos(cara(128));
@@ -402,9 +414,9 @@ $('medals').onclick=e=>{const b=e.target.closest('[data-i]');if(b)verMed(b.datas
 $('secs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)secreto(+b.dataset.s)};
 // Ficha de un secreto: si ya lo encontraste cuenta qué es; si no, da una pista
 function secreto(i){const o=M.x[i];holo({x:1,g:o.a,c:DARK,h:o.n,d:o.f,w:S.secrets[i],p:o.h})}
-let hm=null;const tilt=(x,y)=>{const h=$('holo').style;h.setProperty('--x',x*100+'%');h.setProperty('--y',y*100+'%');h.setProperty('--ry',(x-.5)*36+'deg');h.setProperty('--rx',(.5-y)*36+'deg')};
+let hm=null;const tilt=(x,y)=>{const h=$('holo').style;h.setProperty('--x',x*100+'%');h.setProperty('--y',y*100+'%');h.setProperty('--giro',(x+y)*200+'deg');h.setProperty('--ry',(x-.5)*36+'deg');h.setProperty('--rx',(.5-y)*36+'deg')};
 function holo(m){hm=m;const hay=!m.x||m.w;$('holo').classList.toggle('velada',!hay);$('holo').classList.toggle('sec',!!m.x||m.g in ARTE.LG);$('hs').hidden=$('ht').hidden=!hay;const i='viewBox="0 0 100 100" aria-hidden="true"',cut=m.x?SEAL:HEX;$('holo').style.setProperty('--cut','polygon('+cut.map(q=>q.map(v=>v.toFixed(2)+'%').join(' ')).join(',')+')');
-  $('holo').innerHTML=`<svg ${i}><rect width="100" height="100" fill="${m.c}"/></svg><div class="foil"></div>`+(m.x?`<svg ${i}><circle cx="50" cy="50" r="36" fill="${DARK}" fill-opacity=".9"/><svg x="21" y="21" width="58" height="58" viewBox="0 0 100 100">${ARTE.OB[m.g]}</svg></svg>`:ARTE.LG[m.g]?`<svg ${i}>${hexa(m.g,1)}<path d="M50 11l34 19.500v39L50 89 16 69.500v-39z" fill="none" stroke="#fff" stroke-width="1.500"/></svg>`:`<svg ${i}><path d="M50 11l34 19.500v39L50 89 16 69.500v-39z" fill="${m.c}" fill-opacity=".5" stroke="#fff" stroke-width="2"/><g transform="translate(26 26) scale(2)" fill="#fff" fill-rule="evenodd"><path d="${G[m.g]}"/></g></svg>`)+'<div class="shine"></div>';
+  $('holo').classList.toggle('sello',!!m.x&&hay);if(m.x&&hay)$('holo').innerHTML='<span class="aura"></span>'+capas(m.g);else $('holo').innerHTML=`<svg ${i}><rect width="100" height="100" fill="${m.c}"/></svg><div class="foil"></div>`+(m.x?`<svg ${i}><circle cx="50" cy="50" r="36" fill="${DARK}" fill-opacity=".9"/><svg x="21" y="21" width="58" height="58" viewBox="0 0 100 100">${ARTE.OB[m.g]}</svg></svg>`:ARTE.LG[m.g]?`<svg ${i}>${hexa(m.g,1)}<path d="M50 11l34 19.500v39L50 89 16 69.500v-39z" fill="none" stroke="#fff" stroke-width="1.500"/></svg>`:`<svg ${i}><path d="M50 11l34 19.500v39L50 89 16 69.500v-39z" fill="${m.c}" fill-opacity=".5" stroke="#fff" stroke-width="2"/><g transform="translate(26 26) scale(2)" fill="#fff" fill-rule="evenodd"><path d="${G[m.g]}"/></g></svg>`)+'<div class="shine"></div>';
   const cu=m.w&&new Date(m.w).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});$('hn').textContent=hay?m.h:'Por descubrir';$('hd').textContent=!hay?'Pista: '+m.p:m.x?m.d:m.d+'.';$('hw').textContent=hay?(m.x?'Insignia secreta. La encontraste el ':'La ganaste el ')+cu+'.':'Está escondida en un parque o una plaza de la ciudad.';tilt(.35,.3);$('dMedal').showModal()}
 $('holo').onpointermove=e=>{const b=$('dMedal').getBoundingClientRect();tilt(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),Math.min(1,Math.max(0,(e.clientY-b.top)/(b.height*.75))))};
 $('holo').onpointerdown=e=>{$('holo').setPointerCapture(e.pointerId);$('holo').onpointermove(e)};
@@ -413,10 +425,11 @@ $('hs').onclick=()=>{$('dMedal').close();share(hm)};
 $('lims').innerHTML=[['Fundador','1 de 100','Para las primeras 100 personas que completen una colonia','e1'],['Primer guía','Única','Para la primera persona que visite los 24 lugares','e2'],['Pionero de Pachuca','Única','Para la primera persona que complete la ciudad','e3']].map(a=>`<div>${badge(a[3],'',0,1)}<span><b>${a[0]} · ${a[1]}</b><br><span class="small">${a[2]}</span></span></div>`).join('');
 const bola=(g,c,f)=>`<span class="bola" style="--c:${c}${f?';--f:'+f:''}">${ic(g)}</span>`;
 let obj=-1;
+const mini=q=>{const P={...BASE,i:S.prof.i,c:S.prof.c,[q[2]]:q[3]};return q[2]==='s'||q[2]==='b'?muestra(P):q[2]==='r'?marco(P,72):cara(72,P)};
 const marco=(P,t=200)=>`<span class="mar${P.r==='holo'?' holo2':''}" style="background:${aro2(P.r)}"></span>${cara(t,P)}`;
-function prof(){const P=S.prof,x=xp(),v=nivel(x);$('av').innerHTML=marco(P)+`<i>${ic('lapiz')}</i>`;$('pn').textContent=P.n||'Explorador';
+function prof(){const P=S.prof,x=xp(),v=nivel(x),sig=PREM.find(q=>q[0]>v.n);$('av').innerHTML=marco(P)+`<i>${ic('lapiz')}</i>`;$('pn').textContent=P.n||'Explorador';
   $('ps').innerHTML=`${ic('pin')}<span><b>${titulo(v.n)} · nivel ${v.n}</b><br>${kind==='sim'?'Caminata simulada':'Pachuca, Hidalgo'}</span>`;
-  $('niv').innerHTML=`<span>Nivel ${v.n}</span><span class="bar" role="img" aria-label="${Math.floor(v.p*100)} % del nivel"><i style="width:${v.p*100}%"></i></span><span>Nivel ${v.n+1}</span><small>Llevas ${mil(x)} XP. Faltan ${mil(v.falta)} para subir.<em>Ver premios</em></small>`;
+  $('niv').innerHTML=`<span>Nivel ${v.n}</span><span class="bar" role="img" aria-label="${Math.floor(v.p*100)} % del nivel"><i style="width:${v.p*100}%"></i></span><span>Nivel ${v.n+1}</span><small>Llevas ${mil(x)} XP. Faltan ${mil(v.falta)} para subir.</small>${sig?`<small class="sig"><span class="mini">${mini(sig)}</span><span>Nivel ${sig[0]}<br><b>${sig[1]}</b></span><em>Ver premios</em></small>`:'<small><em>Ver premios</em></small>'}`;
   const n1=n=>n.toLocaleString('es-MX',{maximumFractionDigits:1});
   $('nums').innerHTML=[['ruta','#ee5a1c',dist(total()),'recorridos'],['mapa','#1f9d5f',n1(nSeen*CELL*CELL/1e6)+'<small>km²</small>','descubiertos'],['ciudad','#7646e0',doneZ()+`<small>de ${M.z.length}</small>`,'colonias']].map(a=>`<div>${bola(a[0],a[1])}<b class="num">${a[2]}</b>${a[3]}</div>`).join('');
   // las últimas que ganaste; si faltan, las que tienes más cerca
@@ -450,8 +463,8 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){pest=b.dataset.
 $('ops').onclick=e=>{const b=e.target.closest('[data-o2]');if(!b)return;const o=OPS[pest][1]()[b.dataset.o2];if(!tiene(o[2])){veo={...S.prof,[pest]:o[0]};$('avm').textContent=`Así se ve ${o[1]}. Se desbloquea en el nivel ${o[2]}; vas en el ${S.lvl}.`;elige();return}
   veo=null;diceYo();S.prof[pest]=o[0];if(pest==='b'){viste();rebuild()}elige();if(view==='perfil')prof();ponYo();save();dirty=true};
 // Lista de premios y títulos
-function niveles(){const q=[...TIT.map(t=>[t[0],'Título: '+t[1]]),...PREM].sort((a,b)=>a[0]-b[0]);$('nvt').textContent=`Eres ${titulo(S.lvl)}, nivel ${S.lvl}. Los premios cambian cómo te ves; nunca dan ventaja.`;
-  $('nvl').innerHTML=q.map(t=>`<div class="${tiene(t[0])?'si':''}"><b class="num">${t[0]}</b><span>${t[1]}</span><small>${tiene(t[0])?'Tuyo':''}</small></div>`).join('');$('dNiv').showModal();$('dNiv').scrollTop=0}
+function niveles(){const ns=[...new Set([...TIT,...PREM].map(q=>q[0]))].sort((a,b)=>a-b),yo=S.lvl;$('nvt').textContent=`Eres ${titulo(yo)}, nivel ${yo}. Los premios cambian cómo te ves; nunca dan ventaja.`;
+  $('nvl').innerHTML=ns.map(n=>{const t=TIT.find(t=>t[0]===n),q=PREM.filter(q=>q[0]===n);return `<div class="${tiene(n)?'si':''}${n===20?' gran':''}"><b class="num">${n}</b><span>${t?`<strong>${t[1]}</strong>`:''}${q.map(q=>`<span class="pr"><span class="mini">${mini(q)}</span>${q[1]}</span>`).join('')}</span><small>${tiene(n)?'Tuyo':''}</small></div>`}).join('');$('dNiv').showModal();const d=$('nvl').querySelector('div:not(.si)');$('dNiv').scrollTop=d&&yo>3?d.offsetTop-150:0}
 $('niv').onclick=$('bPrem').onclick=niveles;$('bEst').onclick=()=>{$('dNiv').close();abrePj('i')};
 $('bSet2').innerHTML=ic('engrane');$('bProg2').innerHTML=ic('compartir');$('bProg').innerHTML=ic('compartir')+'Compartir mi progreso';$('bSet2').onclick=()=>$('bSet').onclick();
 // Imagen con el progreso: personaje, nivel, números y el mural como va
@@ -474,7 +487,7 @@ function lugares(){const orden=(l,si)=>l.slice().sort((a,b)=>!!si(b)-!!si(a)||le
 const vuela=(o,f)=>{go('mapa');follow=false;f();cam.s=Math.max(cam.s,.3);cam.x=o[0];cam.y=o[1]+off()/cam.s;dirty=true};
 $('pl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=M.l.find(l=>l.i===b.dataset.l);vuela(l.o,()=>S.places[l.i]?place({a1:l.i,g:'reloj',c:PCOL[3],h:l.n,t:l.f,s:1,m:l.o}):falta(l.o,l.n))};
 $('cimas').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=M.k.find(k=>k.n===b.dataset.k);vuela(k.o,()=>S.peaks[k.n]?place({g:'k1',c:PCOL[1],h:k.n,t:`Llegaste a la cima, a ${k.e.toLocaleString('es-MX')} metros sobre el nivel del mar.`,s:1,m:k.o}):falta(k.o,k.n))};
-const FAQ=[['¿Qué gano al subir de nivel?',`Títulos y premios para personalizarte: marcos en el nivel ${LV.marco}, accesorios en el ${LV.acc}, rastro de color en el ${LV.rastro}, personajes especiales en el ${LV.esp}, colores de niebla en el ${LV.niebla} y el marco holográfico en el ${LV.holo}. Nunca dan ventaja para descubrir.`],
+const FAQ=[['¿Qué gano al subir de nivel?','Títulos y premios para personalizarte: marcos, gorros, lentes, mochilas, rastros, nieblas y personajes especiales. Casi cada nivel abre algo; los mejores llegan en el nivel 20 y después. Nunca dan ventaja para descubrir. En tu Perfil, toca la barra de nivel para verlos todos.'],
 ['¿Cómo subo de nivel?',`Con experiencia (XP). Por kilómetro: ${XP.km.pie} a pie, ${XP.km.bici} en bici y ${XP.km.coche} en coche. Además: ${XP.colonia} por cada colonia completa, ${XP.lugar} por lugar, ${XP.secreto} por secreto o cerro y ${XP.logro} por logro. Cada nivel pide un poco más que el anterior.`],
 ['¿Cómo descubro el mapa?','Toca Iniciar recorrido y muévete a pie, en bici o en coche. Se abre todo lo que esté a tu alrededor; caminando descubres más.'],
 ['¿Hasta dónde puedo explorar?','Dentro de la línea amarilla del mapa: Pachuca, Mineral de la Reforma y sus alrededores. Afuera no se registra avance. Iremos abriendo más ciudades.'],
@@ -496,10 +509,10 @@ let sure=0;$('bReset').onclick=e=>{if(Date.now()-sure>5000){sure=Date.now();e.ta
 
 function start(keep){if(!keep)S=read();path=null;auto=false;focus=-1;cards.length=0;cur=null;acc=0;$('card').hidden=true;$('modes').hidden=false;
   located=false;viste();rebuild();if(!S.lvl)S.lvl=nivel(xp()).n;{const b=S.prof.b;limpia();if(b!==S.prof.b){viste();rebuild()}}ponYo();
-  if(!S.pre){S.pre=1;const g=gana(1,S.lvl);if(g.length)cards.push({f:1,lv:S.lvl,pr:g,c:'#ee4a1c',h:'Ya tienes premios',t:`Por tu avance eres ${titulo(S.lvl)}, nivel ${S.lvl}. Desbloqueaste: ${g.map(q=>q[1].toLowerCase()).join('; ')}.`})}const home=nodes[near(...M.l[0].o)];pos=S.pos||[...home];if(kind==='sim'&&!S.trail.length)mark(...pos);else{hud();showCard()}cam.x=pos[0];cam.y=pos[1]+off()/cam.s;follow=true;btn();go('mapa')}
+  if(!S.pre){S.pre=1;const g=gana(1,S.lvl);if(g.length)cards.push({f:1,lv:S.lvl,pr:g,c:'#ee4a1c',h:'Ya tienes premios',t:`Por tu avance eres ${titulo(S.lvl)}, nivel ${S.lvl}. Desbloqueaste: ${lista(g)}.`})}const home=nodes[near(...M.l[0].o)];pos=S.pos||[...home];if(kind==='sim'&&!S.trail.length)mark(...pos);else{hud();showCard()}cam.x=pos[0];cam.y=pos[1]+off()/cam.s;follow=true;btn();go('mapa')}
 go('mapa');
 (async()=>{try{
-  const r=await fetch('mapa.json?v=16');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
+  const r=await fetch('mapa.json?v=17');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
   build(JSON.parse(await new Blob(parts).text()));let m=null,hola=null;try{m=localStorage.getItem('explorador-modo');hola=localStorage.getItem('explorador-hola')}catch(e){}
   kind=canGps&&m!=='sim'?'gps':'sim';start();document.fonts.ready.then(()=>dirty=true);requestAnimationFrame(t=>{last=t;tick(t)});
   const enter=()=>{$('load').classList.add('sale');setTimeout(()=>$('load').hidden=true,360);try{localStorage.setItem('explorador-hola','1')}catch(e){}};
