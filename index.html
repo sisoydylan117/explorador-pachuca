@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/192.png"><link rel="apple-touch-icon" href="iconos/192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..130,700..900&family=Figtree:wght@400..800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=18"></head><body>
+<link rel="stylesheet" href="estilo.css?v=19"></head><body>
 <main>
  <canvas id="map" aria-label="Mapa de Pachuca cubierto de niebla"></canvas>
- <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v18</div></div>
+ <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v19</div></div>
   <div id="side"><button id="bMe" aria-label="Centrar en mí"></button><button id="bNote" aria-label="Dejar un mensaje aquí"></button><button id="bSet" aria-label="Ajustes"></button></div></div>
  <div id="low"><div id="hint" hidden></div><div id="card" hidden aria-live="polite"></div><button id="gst" hidden aria-live="polite"></button>
   <div id="ctl"><div id="live" hidden></div><div class="seg" id="modes"></div>
@@ -41,7 +41,7 @@
 <dialog id="dMedal"><div><div class="holo" id="holo"></div><h3 id="hn"></h3><p id="hd"></p><p class="small" id="hw"></p><p class="small" id="ht">Desliza el dedo sobre ella.</p><div class="row2"><button data-x>Cerrar</button><button class="main" id="hs">Compartir</button></div></div></dialog>
 <dialog id="dShare"><div><img id="si" alt="Sticker de la insignia"><p class="small" id="st">Sticker con fondo transparente. Los cuadritos grises no salen en la imagen.</p><div class="row2"><button data-x>Cerrar</button><button id="bSave" hidden>Guardar</button><button class="main" id="bEnv" hidden>Compartir</button></div></div></dialog>
 <dialog id="dSum"><div><div class="cab" data-o><h3>Recorrido terminado</h3><b id="sk" class="num"></b><b id="sx"></b></div><div id="sn"></div><p id="sp"></p><button class="main" data-x>Listo</button></div></dialog>
-<script src="arte.js?v=18"></script>
+<script src="arte.js?v=19"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -518,7 +518,7 @@ function start(keep){if(!keep)S=read();path=null;auto=false;focus=-1;cards.lengt
   if(!S.pre){S.pre=1;const g=gana(1,S.lvl);if(g.length)cards.push({f:1,lv:S.lvl,pr:g,c:'#ee4a1c',h:'Ya tienes premios',t:`Por tu avance eres ${titulo(S.lvl)}, nivel ${S.lvl}. Desbloqueaste: ${lista(g)}.`})}const home=nodes[near(...M.l[0].o)];pos=S.pos||[...home];if(kind==='sim'&&!S.trail.length)mark(...pos);else{repasa();hud();showCard()}cam.x=pos[0];cam.y=pos[1]+off()/cam.s;follow=true;btn();go('mapa')}
 go('mapa');
 (async()=>{try{
-  const r=await fetch('mapa.json?v=18');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
+  const r=await fetch('mapa.json?v=19');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
   build(JSON.parse(await new Blob(parts).text()));let m=null,hola=null;try{m=localStorage.getItem('explorador-modo');hola=localStorage.getItem('explorador-hola')}catch(e){}
   kind=canGps&&m!=='sim'?'gps':'sim';start();document.fonts.ready.then(()=>dirty=true);requestAnimationFrame(t=>{last=t;tick(t)});
   const enter=()=>{$('load').classList.add('sale');setTimeout(()=>$('load').hidden=true,360);try{localStorage.setItem('explorador-hola','1')}catch(e){}};

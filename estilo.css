@@ -126,3 +126,5 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--coral)}.err{colo
 #nvl .pr{display:flex;align-items:center;gap:10px;padding:3px 0}#nvl strong{display:block;font-size:17px;font-weight:800;color:var(--tinta);padding:3px 0}#nvl>div:not(.si) .mini{opacity:.6}#nvl .gran{background:linear-gradient(115deg,#ffe3f4,#fff8d6,#dbfff1,#dceeff,#efe2ff);border-radius:20px;border:0;margin:6px -10px;padding:12px 10px}#nvl .gran+div{border:0}#nvl .gran .mini{opacity:1!important}#dNiv .row2{position:sticky;bottom:-22px;background:#fff;padding-top:10px;margin-bottom:-22px;padding-bottom:22px;z-index:1}
 #low:has(#card:not([hidden])) #hint{display:none}#cr,#ca{flex:1 1 40%!important;padding-inline:8px;white-space:nowrap}
 #cr~#cc{flex:1 1 100%}
+/* en el perfil las curvas se quedan arriba, sin cruzar el nombre */
+#v-perfil .head>.ondas{inset:-40px 0 auto auto;width:min(100%,430px);height:230px}#v-perfil .head>.ondas>path:last-child{display:none}
