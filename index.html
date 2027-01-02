@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/192.png"><link rel="apple-touch-icon" href="iconos/192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..130,700..900&family=Figtree:wght@400..800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=17"></head><body>
+<link rel="stylesheet" href="estilo.css?v=18"></head><body>
 <main>
  <canvas id="map" aria-label="Mapa de Pachuca cubierto de niebla"></canvas>
- <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v17</div></div>
+ <div id="top"><div><div id="where"><div id="aro"></div><div><b id="zn">Pachuca</b><span id="zt"></span></div></div><div id="credit">© OpenStreetMap, Overture Maps · v18</div></div>
   <div id="side"><button id="bMe" aria-label="Centrar en mí"></button><button id="bNote" aria-label="Dejar un mensaje aquí"></button><button id="bSet" aria-label="Ajustes"></button></div></div>
  <div id="low"><div id="hint" hidden></div><div id="card" hidden aria-live="polite"></div><button id="gst" hidden aria-live="polite"></button>
   <div id="ctl"><div id="live" hidden></div><div class="seg" id="modes"></div>
@@ -41,7 +41,7 @@
 <dialog id="dMedal"><div><div class="holo" id="holo"></div><h3 id="hn"></h3><p id="hd"></p><p class="small" id="hw"></p><p class="small" id="ht">Desliza el dedo sobre ella.</p><div class="row2"><button data-x>Cerrar</button><button class="main" id="hs">Compartir</button></div></div></dialog>
 <dialog id="dShare"><div><img id="si" alt="Sticker de la insignia"><p class="small" id="st">Sticker con fondo transparente. Los cuadritos grises no salen en la imagen.</p><div class="row2"><button data-x>Cerrar</button><button id="bSave" hidden>Guardar</button><button class="main" id="bEnv" hidden>Compartir</button></div></div></dialog>
 <dialog id="dSum"><div><div class="cab" data-o><h3>Recorrido terminado</h3><b id="sk" class="num"></b><b id="sx"></b></div><div id="sn"></div><p id="sp"></p><button class="main" data-x>Listo</button></div></dialog>
-<script src="arte.js?v=17"></script>
+<script src="arte.js?v=18"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -49,7 +49,7 @@ document.querySelectorAll('[data-o]').forEach(e=>e.insertAdjacentHTML('afterbegi
 // ---------- Contacto ----------
 const CORREO=''; // dirección para sugerencias; mientras esté vacía, el apartado no se muestra
 // ---------- Reglas del juego (fáciles de cambiar) ----------
-const CELL=25,DONE=.9,NEAR_PLACE=110,NEAR_SECRET=45,NEAR_PEAK=70;
+const CELL=25,DONE=.9,NEAR_PLACE=150,NEAR_SECRET=100,NEAR_PEAK=100;
 const HOLE_HA=20; // un hueco rodeado y menor a estas hectáreas se llena solo
 const MODES={pie:{n:'A pie',v:5,r:1},bici:{n:'Bici',v:15,r:.75},coche:{n:'Coche',v:35,r:.4}};
 const SPEEDS=[10,30,100];
@@ -194,13 +194,17 @@ function rebuild(){
   for(let i=0;i<S.trail.length;i+=3)reveal(S.trail[i],S.trail[i+1],S.trail[i+2])}
 const radius=()=>Math.round(S.rad*MODES[S.mode].r);
 const cards=[];
-function mark(x,y){
-  x=Math.round(x);y=Math.round(y);const r=radius();S.trail.push(x,y,r); // redondeado: al recargar sale idéntico
-  for(const z of reveal(x,y,r)){const k=S.zkm[z];cards.push({f:1,g:'z1',c:PAINT[M.z[z].c],h:M.z[z].n+' completa',t:'Ya pintaste esta colonia'+(k?`. Te tomó ${km(k)}.`:'.'),s:1,xp:XP.colonia})}
+function halla(x,y){
   const d=o=>Math.hypot(o.o[0]-x,o.o[1]-y);
   for(const l of M.l)if(!S.places[l.i]&&d(l)<NEAR_PLACE){S.places[l.i]=Date.now();cards.push({f:1,a1:l.i,g:'reloj',c:PCOL[3],h:l.n,t:l.f,s:1,xp:XP.lugar})}
   M.x.forEach((o,i)=>{if(!S.secrets[i]&&d(o)<NEAR_SECRET){S.secrets[i]=Date.now();cards.push({f:1,x:1,g:o.a,c:DARK,h:'Encontraste: '+o.n,t:o.f,s:1,xp:XP.secreto})}});
-  M.k.forEach(o=>{if(!S.peaks[o.n]&&d(o)<NEAR_PEAK){S.peaks[o.n]=Date.now();cards.push({f:1,g:'k1',c:PCOL[1],h:o.n,t:`Llegaste a la cima, a ${o.e.toLocaleString('es-MX')} metros sobre el nivel del mar.`,s:1,xp:XP.cima})}});
+  M.k.forEach(o=>{if(!S.peaks[o.n]&&d(o)<NEAR_PEAK){S.peaks[o.n]=Date.now();cards.push({f:1,g:'k1',c:PCOL[1],h:o.n,t:`Llegaste a la cima, a ${o.e.toLocaleString('es-MX')} metros sobre el nivel del mar.`,s:1,xp:XP.cima})}});}
+// si el rango creció, entrega lo que ya quedó cerca de tu recorrido
+const repasa=()=>{for(let i=0;i<S.trail.length;i+=3)halla(S.trail[i],S.trail[i+1]);if(S.trail.length)medals()};
+function mark(x,y){
+  x=Math.round(x);y=Math.round(y);const r=radius();S.trail.push(x,y,r); // redondeado: al recargar sale idéntico
+  for(const z of reveal(x,y,r)){const k=S.zkm[z];cards.push({f:1,g:'z1',c:PAINT[M.z[z].c],h:M.z[z].n+' completa',t:'Ya pintaste esta colonia'+(k?`. Te tomó ${km(k)}.`:'.'),s:1,xp:XP.colonia})}
+  halla(x,y);
   medals();showCard();hud()}
 const km=m=>(m/1000).toLocaleString('es-MX',{maximumFractionDigits:1})+' km',total=()=>S.km.pie+S.km.bici+S.km.coche,cnt=o=>Object.keys(o).length;
 const MED=[['p1','Primer kilómetro','Recorre 1 km','p1',0,()=>total()/1e3],['p10','Diez kilómetros','Recorre 10 km','p10',0,()=>total()/1e4],['p42','Maratón','Recorre 42 km a pie','p42',0,()=>S.km.pie/42195],['p100','Cien kilómetros','Recorre 100 km','p100',0,()=>total()/1e5],
@@ -215,11 +219,11 @@ const mapsUrl=o=>`https://www.google.com/maps/dir/?api=1&destination=${(M.g.lat0
 const place=c=>{if(cur&&!cur.m)cards.unshift(cur);cur=null;cards.unshift(c);showCard()};
 // Punto del mapa: lleva siempre a la calle pública más cercana, nunca dentro de una zona privada
 function spot(x,y,h,exact){if(!h&&!enZona(x,y)){place({g:'bandera',c:'#5a549f',h:'Fuera de la zona explorable',t:'Por ahora se explora dentro de la línea amarilla: Pachuca, Mineral de la Reforma y sus alrededores. Iremos abriendo más lugares.'});return}const n=near(x,y);if(n<0)return;const o=exact?[x,y]:nodes[n],c=cell(...o),z=c>=0?zoneOf[c]:-1,d=Math.hypot(o[0]-pos[0],o[1]-pos[1]);
-  place({g:'bandera',c:z>=0?PAINT[M.z[z].c]:'#5a549f',h:h||(z>=0?M.z[z].n:'Punto en el mapa'),t:`Está a ${km(d)} en línea recta${z>=0&&!h?`. Llevas ${Math.floor(pct(z)*100)} % de esta colonia`:''}.`,m:o,a:kind==='sim'?o:null})}
+  place({g:'bandera',c:z>=0?PAINT[M.z[z].c]:'#5a549f',h:h||(z>=0?M.z[z].n:'Punto en el mapa'),t:`Está a ${km(d)} en línea recta${z>=0&&!h?`. Llevas ${Math.floor(pct(z)*100)} % de esta colonia`:''}.`,m:o,a:kind==='sim'?o:null,r:[x,y]})}
 function showCard(){if(cur||!cards.length)return;cur=cards.shift();const c=cur;$('card').hidden=false;$('card').style.animation='none';void $('card').offsetWidth;$('card').style.animation='';
   const cab=c.lv?`<div class="cab" style="background:${c.c}">${ARTE.curvas()}<div class="sube">${cara(118)}</div></div>`:c.a1?`<div class="cab" style="background:${ARTE.FONDO[c.a1]}">${ARTE.ondas()}${ARTE.svg(c.a1)}</div>`:c.f||c.g==='nota'||c.g in ARTE.LG?`<div class="cab" style="background:${c.x?DARK:c.c}">${ARTE.ondas()}${c.x?seal(c.g,1):badge(c.g,c.c,1)}</div>`:'';
-  $('card').innerHTML=`${cab}<div class="in"><h3>${esc(c.h)}</h3><p>${esc(c.t)}</p>${c.xp?`<b class="xp">+${c.xp} XP</b>`:''}<div class="row2">${c.lv?c.pr.length?'<button class="main" id="cn">Estrenar</button>':'<button id="cl">Compartir</button>':''}${c.s?'<button id="cs">Compartir</button>':''}${c.a?'<button id="ca">Caminar ahí (simulado)</button>':''}<button class="${c.m||c.pr?.length?'':'main'}" id="cc">${cards.length?'Siguiente':c.m?'Cerrar':'Seguir'}</button></div>${c.m?`<a class="maps" target="_blank" rel="noopener" href="${mapsUrl(c.m)}">Cómo llegar con Google Maps</a>`:''}</div>`;
-  if(c.a)$('ca').onclick=()=>{$('cc').onclick();goTo(...c.a)};
+  $('card').innerHTML=`${cab}<div class="in"><h3>${esc(c.h)}</h3><p>${esc(c.t)}</p>${c.xp?`<b class="xp">+${c.xp} XP</b>`:''}<div class="row2">${c.lv?c.pr.length?'<button class="main" id="cn">Estrenar</button>':'<button id="cl">Compartir</button>':''}${c.s?'<button id="cs">Compartir</button>':''}${c.a?'<button id="cr">Ir en línea recta</button><button id="ca">Ir por las calles</button>':''}<button class="${c.m||c.pr?.length?'':'main'}" id="cc">${cards.length?'Siguiente':c.m?'Cerrar':'Seguir'}</button></div>${c.m?`<a class="maps" target="_blank" rel="noopener" href="${mapsUrl(c.m)}">Cómo llegar con Google Maps</a>`:''}</div>`;
+  if(c.a){$('ca').onclick=()=>{$('cc').onclick();goTo(...c.a)};$('cr').onclick=()=>{$('cc').onclick();recta(...(c.r||c.a))}}
   $('cc').onclick=()=>{cur=null;$('card').hidden=true;showCard();hud()};if(c.s)$('cs').onclick=()=>share(c);if(c.lv)if(c.pr.length)$('cn').onclick=()=>{$('cc').onclick();abrePj(c.pr[c.pr.length-1][2])};else $('cl').onclick=progreso;if(c.f){c.f=0;fiesta();try{navigator.vibrate?.(35)}catch(e){}}}
 // Confeti con los colores del mural
 let conf=[];const fc=$('fiesta'),f2=fc.getContext('2d');
@@ -300,13 +304,14 @@ function hud(){dirty=true;const h=$('hint');if(kind==='gps'&&!located&&(ses||!S.
   const c=cell(...pos);let z=c>=0?zoneOf[c]:-1;if(z<0){const n=near(...pos),k=n<0?-1:cell(...nodes[n]);z=k<0?-1:zoneOf[k]} // entre calles: usa la calle más cercana
   if(z<0){$('zn').textContent='Pachuca';$('zt').textContent='Zona sin colonia';aro(0,'#fff',ic('mapa'))}else{const ok=zSeen[z]>=zTot[z]*DONE,p=Math.floor(pct(z)*100);$('zn').textContent=M.z[z].n;$('zt').textContent=ok?'Colonia completa':'Colonia en progreso';aro(p,PAINT[M.z[z].c],ok?ic('estrella'):`<b>${p}%</b>`)}
   let d=1/0;M.x.forEach((o,i)=>{if(!S.secrets[i])d=Math.min(d,Math.hypot(o.o[0]-pos[0],o.o[1]-pos[1]))});
-  h.hidden=d>450||!$('card').hidden;h.style.setProperty('--h',d<150?'#ff8a73':d<280?'#ffa63d':'#ffc52e');h.textContent=d<150?'¡Muy caliente! Hay un secreto aquí junto':d<280?'Caliente: hay un secreto cerca':'Tibio: algo se esconde por aquí'}
+  const aprox=Math.max(10,Math.round(d/10)*10);h.hidden=d>550;h.style.setProperty('--h',d<200?'#ff8a73':d<350?'#ffa63d':'#ffc52e');h.textContent=d<200?`¡Muy caliente! Te falta un secreto a ${aprox} m`:d<350?`Caliente: te falta un secreto a ${aprox} m`:'Tibio: algo te falta por aquí'}
 
 // ---------- Movimiento simulado ----------
 let acc=0,located=false,gerr=0,ses=null;const off=()=>Math.max(0,($('low').offsetHeight-90)/2); // centra en la parte visible
 
 function step(x,y){const d=Math.hypot(x-pos[0],y-pos[1]);pos=[x,y];S.pos=pos.map(Math.round);S.km[S.mode]+=d;const c=cell(x,y),z=c>=0?zoneOf[c]:-1;if(z>=0)S.zkm[z]=(S.zkm[z]||0)+d;acc+=d;if(acc>=25){acc=0;mark(x,y)}}
 function goTo(x,y){auto=false;const a=near(...pos),b=near(x,y);if(b<0)return;const t=nodes[b];path=route(a,n=>n===b,n=>Math.hypot(nodes[n][0]-t[0],nodes[n][1]-t[1]));follow=true;btn()}
+const recta=(x,y)=>{auto=false;path=[[x,y]];follow=true;btn()};
 function next(){ // siguiente calle sin descubrir, primero dentro de la misma colonia
   const c=cell(...pos);if(focus<0||zSeen[focus]>=zTot[focus]*DONE){focus=c>=0?zoneOf[c]:-1;if(focus>=0&&zSeen[focus]>=zTot[focus]*DONE)focus=-1}
   const un=n=>{const k=cell(...nodes[n]);return k>=0&&!seen[k]&&zoneOf[k]>=0?zoneOf[k]:-1};let hit=-1;const a=near(...pos);
@@ -493,7 +498,8 @@ const FAQ=[['¿Qué gano al subir de nivel?','Títulos y premios para personaliz
 ['¿Hasta dónde puedo explorar?','Dentro de la línea amarilla del mapa: Pachuca, Mineral de la Reforma y sus alrededores. Afuera no se registra avance. Iremos abriendo más ciudades.'],
 ['¿Cuándo se completa una colonia?','Al descubrir el 90 % de sus calles públicas. No hace falta recorrerlas todas: los huecos pequeños que quedan rodeados se llenan solos.'],
 ['¿Qué pasa con los fraccionamientos privados?','No cuentan para tu avance y se abren solos cuando tu radio los toca. No necesitas entrar, y nunca debes hacerlo sin permiso.'],
-['¿Cómo encuentro los secretos?','Están escondidos en parques y plazas. Cuando te acercas aparece un aviso: tibio, caliente o muy caliente. En Insignias puedes tocar los que te faltan para leer una pista.'],
+['¿Cómo encuentro los secretos?','Están escondidos en parques y plazas. Cuando te acercas aparece un aviso: tibio, caliente o muy caliente. Se descubren al pasar a menos de 100 metros. Puede haber dos muy cerca uno del otro. En Insignias puedes tocar los que te faltan para leer una pista.'],
+['¿Puedo explorar donde no hay calles?','Sí. Con GPS te sigue por veredas, parques y cerros, siempre que estés dentro de la línea amarilla. Ve solo por lugares con paso permitido y seguros. En el modo de prueba, toca un punto y elige Ir en línea recta.'],
 ['¿Funciona con la pantalla apagada?','Todavía no. Deja la pantalla encendida y la app abierta mientras te mueves; si la bloqueas, el recorrido se pausa. Estamos preparando la app de Android para que funcione en el bolsillo.'],
 ['La app no me encuentra, ¿qué hago?','Sal al aire libre, enciende la ubicación del teléfono y revisa que el navegador tenga permiso de ubicación precisa. El aviso sobre los botones te dice qué falta.'],
 ['¿Quién puede ver por dónde anduve?','Nadie. Tu recorrido, tu perfil y tus mensajes se guardan solo en este teléfono. Los stickers que compartes no muestran tu ubicación. Si abres Google Maps para llegar a un lugar, Google recibe ese destino.'],
@@ -509,10 +515,10 @@ let sure=0;$('bReset').onclick=e=>{if(Date.now()-sure>5000){sure=Date.now();e.ta
 
 function start(keep){if(!keep)S=read();path=null;auto=false;focus=-1;cards.length=0;cur=null;acc=0;$('card').hidden=true;$('modes').hidden=false;
   located=false;viste();rebuild();if(!S.lvl)S.lvl=nivel(xp()).n;{const b=S.prof.b;limpia();if(b!==S.prof.b){viste();rebuild()}}ponYo();
-  if(!S.pre){S.pre=1;const g=gana(1,S.lvl);if(g.length)cards.push({f:1,lv:S.lvl,pr:g,c:'#ee4a1c',h:'Ya tienes premios',t:`Por tu avance eres ${titulo(S.lvl)}, nivel ${S.lvl}. Desbloqueaste: ${lista(g)}.`})}const home=nodes[near(...M.l[0].o)];pos=S.pos||[...home];if(kind==='sim'&&!S.trail.length)mark(...pos);else{hud();showCard()}cam.x=pos[0];cam.y=pos[1]+off()/cam.s;follow=true;btn();go('mapa')}
+  if(!S.pre){S.pre=1;const g=gana(1,S.lvl);if(g.length)cards.push({f:1,lv:S.lvl,pr:g,c:'#ee4a1c',h:'Ya tienes premios',t:`Por tu avance eres ${titulo(S.lvl)}, nivel ${S.lvl}. Desbloqueaste: ${lista(g)}.`})}const home=nodes[near(...M.l[0].o)];pos=S.pos||[...home];if(kind==='sim'&&!S.trail.length)mark(...pos);else{repasa();hud();showCard()}cam.x=pos[0];cam.y=pos[1]+off()/cam.s;follow=true;btn();go('mapa')}
 go('mapa');
 (async()=>{try{
-  const r=await fetch('mapa.json?v=17');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
+  const r=await fetch('mapa.json?v=18');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lb').style.width=Math.min(95,n/29160)+'%'}
   build(JSON.parse(await new Blob(parts).text()));let m=null,hola=null;try{m=localStorage.getItem('explorador-modo');hola=localStorage.getItem('explorador-hola')}catch(e){}
   kind=canGps&&m!=='sim'?'gps':'sim';start();document.fonts.ready.then(()=>dirty=true);requestAnimationFrame(t=>{last=t;tick(t)});
   const enter=()=>{$('load').classList.add('sale');setTimeout(()=>$('load').hidden=true,360);try{localStorage.setItem('explorador-hola','1')}catch(e){}};
