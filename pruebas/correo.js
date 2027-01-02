@@ -1,0 +1,8 @@
+// Apartado de sugerencias y contacto. Uso: node pruebas/correo.js carpeta
+const {chromium}=require('playwright'),O=process.argv[2]||'.';const srv=require('./servidor')(8142,t=>t);
+(async()=>{const px=process.env.HTTPS_PROXY,b=await chromium.launch(px?{proxy:{server:px,bypass:'localhost'}}:{}),c=await b.newContext({viewport:{width:384,height:740},isMobile:true,hasTouch:true}),p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>{console.log('ERROR',e.message);process.exitCode=1});await c.grantPermissions(['clipboard-read','clipboard-write'],{origin:'http://localhost:8142'});
+const ok=(n,v)=>{console.log(v?'bien':'FALLA',n);if(!v)process.exitCode=1},M='100indigos@gmail.com';
+await p.goto('http://localhost:8142/');await p.click('#hSim',{timeout:20000});await p.waitForSelector('#load',{state:'hidden'});await p.waitForTimeout(500);while(await p.isVisible('#cc'))await p.click('#cc');
+await p.click('[data-v=perfil]');await p.click('#bMail');await p.waitForTimeout(600);ok('dirección a la vista',(await p.innerText('#cm'))===M);ok('abre un correo nuevo',(await p.getAttribute('#ce','href')).startsWith('mailto:'+M+'?subject=Sugerencia'));await p.click('#cc2');await p.waitForTimeout(200);ok('copia la dirección',await p.evaluate(()=>navigator.clipboard.readText())===M);
+for(const w of [320,384]){await p.setViewportSize({width:w,height:740});ok('cabe a '+w,await p.evaluate(()=>[...document.querySelectorAll('#correo,#correo *')].every(n=>n.scrollWidth<=n.clientWidth+1||getComputedStyle(n).display==='inline')))}await p.screenshot({path:O+'/correo.png'});
+await b.close();srv.close()})().catch(e=>{console.log('FALLO',e.message);process.exit(1)})
